@@ -21,6 +21,13 @@ ar:{meBtn:'هذا أنا',meOn:'أنا ✓',owedTot:'المبلغ المستحق
 };
 Object.keys(N2).forEach(k=>Object.assign(I18N[k],N2[k]));
 if(typeof I18X!=="undefined")Object.keys(I18X).forEach(k=>{I18N[k]=Object.assign(I18N[k]||{},I18X[k])});
+const N3={
+fr:{hPpl:'👥 Personnes',hGrp:'📁 Groupes',hAct:'🕒 Activité',nudge:'📲 Relancer',settleAll:'✔ Tout est réglé',owesYou:'te doit',youOwe:'tu lui dois',even:'équilibré',forYou:'pour toi',toGive:'à rendre',nGroups:'groupes',noAct:'Aucune activité pour l’instant.',noPpl:'Personne ne te doit rien 🎉',exp1:'dépense',nudgeTxt:'Salut {n} 👋 petit rappel : il reste {a} à me rembourser ({g}). Merci !'},
+en:{hPpl:'👥 People',hGrp:'📁 Groups',hAct:'🕒 Activity',nudge:'📲 Remind',settleAll:'✔ All settled',owesYou:'owes you',youOwe:'you owe',even:'even',forYou:'for you',toGive:'to pay back',nGroups:'groups',noAct:'No activity yet.',noPpl:'Nobody owes you anything 🎉',exp1:'expense',nudgeTxt:'Hi {n} 👋 quick reminder: {a} is still to pay back ({g}). Thanks!'},
+es:{hPpl:'👥 Personas',hGrp:'📁 Grupos',hAct:'🕒 Actividad',nudge:'📲 Recordar',settleAll:'✔ Todo saldado',owesYou:'te debe',youOwe:'le debes',even:'en paz',forYou:'para ti',toGive:'por devolver',nGroups:'grupos',noAct:'Aún no hay actividad.',noPpl:'Nadie te debe nada 🎉',exp1:'gasto',nudgeTxt:'Hola {n} 👋 recordatorio: quedan {a} por devolverme ({g}). ¡Gracias!'},
+ar:{hPpl:'👥 الأشخاص',hGrp:'📁 المجموعات',hAct:'🕒 النشاط',nudge:'📲 تذكير',settleAll:'✔ تم التسديد',owesYou:'يدين لك',youOwe:'تدين له',even:'متعادل',forYou:'لك',toGive:'عليك',nGroups:'مجموعات',noAct:'لا يوجد نشاط بعد.',noPpl:'لا أحد يدين لك 🎉',exp1:'مصروف',nudgeTxt:'مرحباً {n} 👋 تذكير: بقي {a} لتسديده ({g}). شكراً!'}
+};
+Object.keys(N3).forEach(k=>{if(I18N[k])Object.keys(N3[k]).forEach(x=>{if(!(x in I18N[k]))I18N[k][x]=N3[k][x]})});
 const RTL=['ar','he','fa','ur'];
 const LK='qdq.lang';
 const nav=typeof navigator!=='undefined'?navigator:{};
@@ -39,7 +46,7 @@ const CATS={f:['🍽️','cFood'],g:['🛒','cGroc'],t:['🚗','cTrans'],h:['�
 const CRE=[['h',/loyer|airbnb|h[ôo]tel|h[ée]bergement|g[iî]te|logement|rent|hostel|booking|hospedaje|alojamiento|alquiler|فندق|إيجار|ايجار|سكن|شقة/],['t',/essence|carburant|gazole|diesel|p[ée]age|parking|train|sncf|bus|m[ée]tro|taxi|uber|avion|vol |flight|fuel|toll|gasolina|peaje|tren|autob|vuelo|بنزين|وقود|قطار|طيار|تاكسي|سيارة|مواصلات|رحلة/],['g',/course|supermarch|march[ée]|carrefour|lidl|aldi|leclerc|boulang|grocer|market|compra|s[úu]per|mercado|تسوق|بقالة|سوق/],['f',/resto|restau|d[iî]ner|d[ée]jeuner|pizza|burger|kebab|sushi|caf[ée]|bi[èe]re|verre|brunch|lunch|dinner|coffee|beer|drink|cena|comida|almuerzo|cerveza|tapas|مطعم|عشاء|غداء|قهوة|فطور/],['s',/cin[ée]|concert|mus[ée]e|spectacle|bo[iî]te|club|soir[ée]e|bowling|karaok|escape|parc|plage|sortie|activit|party|museum|movie|game|billet|ticket|fiesta|entrada|discoteca|سينما|حفلة|ملهى|ترفيه|لعبة|متحف/]];
 const guess=t=>{t=String(t||'').toLowerCase();for(const [k,r] of CRE)if(r.test(t))return k;return 'o'};
 const catOf=e=>e.cat&&CATS[e.cat]?e.cat:guess(e.title);
-let S={groups:[],cur:null,tab:'exp',prev:{},fx:0};
+let S={groups:[],cur:null,tab:'exp',home:'ppl',pp:[],prev:{},fx:0};
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&Array.isArray(j.groups))S.groups=j.groups}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({groups:S.groups}))}catch(e){}checkBadges()}
 const getB=()=>{try{return JSON.parse(localStorage.getItem(BK))||{}}catch(e){return{}}};
@@ -103,21 +110,39 @@ function render(){
 const st=i=>' style="--i:'+Math.min(i,10)+'"';
 function viewHome(){
  let h='<header><h1>🧾 '+esc(T('app'))+'</h1><button class="ib" aria-label="'+esc(T('settings'))+'" onclick="settings()">⚙️</button></header>';
- if(!S.groups.length){
-  h+='<div class="hero"><div class="logo">💸</div><h2>'+T('welcome')+'</h2><div class="mut">'+T('welcomeTxt')+'</div><div class="ex">'+T('example')+'</div></div><button class="btn" onclick="groupForm()">'+T('first')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>';
- }else{
-  h+=homeCard();
-  S.groups.forEach((x,i)=>{h+='<div class="card row"'+st(i)+' onclick="openGroup(\''+x.id+'\')" style="cursor:pointer"><div class="emoji">'+esc(x.emoji)+'</div><div class="grow"><div class="big">'+esc(x.name)+'</div><div class="mut">'+x.members.length+' '+T('people')+' · '+real(x).length+' '+T('expenses').toLowerCase()+' · '+money(total(x),x.cur)+'</div></div></div>'});
-  h+='<button class="btn" onclick="groupForm()">+ '+T('newGroup')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>';
- }
+ if(!S.groups.length)return h+'<div class="hero"><div class="logo">💸</div><h2>'+T('welcome')+'</h2><div class="mut">'+T('welcomeTxt')+'</div><div class="ex">'+T('example')+'</div></div><button class="btn" onclick="groupForm()">'+T('first')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>';
+ h+=homeCard()+'<div class="tabs">'+[['ppl','hPpl'],['grp','hGrp'],['act','hAct']].map(([k,n])=>'<button class="'+(S.home===k?'on':'')+'" onclick="setHome(\''+k+'\')">'+T(n)+'</button>').join('')+'</div>';
+ if(S.home==='ppl')h+=viewPeople();else if(S.home==='act')h+=viewAct();else{
+  S.groups.forEach((x,i)=>{const n=real(x).length,v=balances(x)[meId(x)]||0;h+='<div class="card row"'+st(i)+' onclick="openGroup(\''+x.id+'\')" style="cursor:pointer"><div class="emoji">'+esc(x.emoji)+'</div><div class="grow"><div class="big">'+esc(x.name)+'</div><div class="mut">'+x.members.length+' '+T('people')+' · '+n+' '+(n===1?T('exp1'):T('expenses').toLowerCase())+' · '+T('total')+' '+money(total(x),x.cur)+'</div></div><div style="text-align:end">'+(v?'<div class="big '+(v>0?'pos':'neg')+'">'+money(Math.abs(v),x.cur)+'</div><div class="mut">'+T(v>0?'forYou':'toGive')+'</div>':'<div class="pill">✔ '+T('even')+'</div>')+'</div></div>'});
+  h+='<button class="btn" onclick="groupForm()">+ '+T('newGroup')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>'}
  return h}
+function setHome(k){S.home=k;vib(10);render()}
 function homeCard(){
  const t=totals(S.groups),ks=Object.keys(t.cur),po=ks.filter(k=>t.cur[k].pos>0),ne=ks.filter(k=>t.cur[k].neg>0);
  if(!po.length&&!ne.length)return '<div class="card tot"><div class="big" style="text-align:center">'+T('allClear')+'</div></div>'+(t.late?lateBadge(t.late):'');
  const ln=(arr,f,p,cls)=>arr.length?arr.map(k=>'<div class="huge '+cls+'" data-count="'+t.cur[k][f]+'" data-k="'+p+k+'" data-cur="'+k+'">'+money(t.cur[k][f],k)+'</div>').join(''):'<div class="huge mut">'+money(0,S.groups[0].cur)+'</div>';
- let h='<div class="card tot"><div class="mut">'+T('owedTot')+'</div>'+ln(po,'pos','o','pos')+'<div class="mut" style="margin-top:12px">'+T('oweTot')+'</div>'+ln(ne,'neg','d','neg')+'</div>'+(t.late?lateBadge(t.late):'');
- if(t.owedBy.length){h+='<h3>'+T('whoOwes')+'</h3>';t.owedBy.forEach((o,i)=>{const di=o.due?dueInfo(o.due):null;h+='<div class="card row"'+st(i)+' onclick="openGroup(\''+o.gid+'\')" style="cursor:pointer">'+av(o.from,o.name,40)+'<div class="grow"><div style="font-weight:600">'+esc(o.name)+'</div><div class="mut">'+esc(o.gemoji)+' '+esc(o.gname)+'</div>'+(di?'<div class="due '+di.c+'">'+di.t+'</div>':'')+'</div><div class="big pos">'+money(o.amount,o.cur)+'</div></div>'})}
- return h}
+ return '<div class="card tot"><div class="mut">'+T('owedTot')+'</div>'+ln(po,'pos','o','pos')+'<div class="mut" style="margin-top:12px">'+T('oweTot')+'</div>'+ln(ne,'neg','d','neg')+'</div>'+(t.late?lateBadge(t.late):'')}
+/* une ligne par personne, même si elle est dans plusieurs groupes */
+function people(){const m={};S.groups.forEach(g=>{const me=meId(g);if(!me)return;settle(balances(g)).forEach(t=>{const o=t.to===me?t.from:t.from===me?t.to:null;if(!o)return;
+ const nm=mName(g,o),k=nm.trim().toLowerCase()+'|'+g.cur,p=m[k]||(m[k]={name:nm,cur:g.cur,v:0,items:[],due:''}),sg=t.to===me?1:-1,d=sg>0?dueOf(g,o):'';
+ p.v+=sg*t.amount;if(d&&(!p.due||d<p.due))p.due=d;p.items.push({g,o,me,sg,a:t.amount,d})})});
+ return Object.values(m).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')||b.v-a.v)}
+function viewPeople(){S.pp=people();if(!S.pp.length)return '<div class="card mut" style="text-align:center">'+T('noPpl')+'</div>';
+ return S.pp.map((p,i)=>{const di=p.due?dueInfo(p.due):null,gs=new Set(p.items.map(x=>x.g.id)).size;
+  return '<div class="card row"'+st(i)+' onclick="personSheet('+i+')" style="cursor:pointer">'+av(p.name.toLowerCase(),p.name,44)+'<div class="grow"><div style="font-weight:600">'+esc(p.name)+'</div><div class="mut">'+(gs>1?gs+' '+T('nGroups'):esc(p.items[0].g.emoji+' '+p.items[0].g.name))+'</div>'+(di?'<div class="due '+di.c+'">'+di.t+'</div>':'')+'</div><div style="text-align:end"><div class="big '+(p.v>0?'pos':p.v<0?'neg':'')+'">'+money(Math.abs(p.v),p.cur)+'</div><div class="mut">'+T(p.v>0?'owesYou':p.v<0?'youOwe':'even')+'</div></div></div>'}).join('')}
+function personSheet(i){const p=S.pp[i];if(!p)return;
+ let h='<div class="huge '+(p.v>0?'pos':'neg')+'" style="text-align:center;margin:10px 0">'+money(Math.abs(p.v),p.cur)+'</div><div class="mut" style="text-align:center">'+esc(p.name)+' '+T(p.v>0?'owesYou':'youOwe')+'</div>';
+ p.items.forEach(x=>{const di=x.d?dueInfo(x.d):null;h+='<div class="card row" onclick="closeSheet();openGroup(\''+x.g.id+'\')" style="cursor:pointer"><div class="emoji sm">'+esc(x.g.emoji)+'</div><div class="grow"><div style="font-weight:600">'+esc(x.g.name)+'</div><div class="mut">'+T(x.sg>0?'owesYou':'youOwe')+'</div>'+(di?'<div class="due '+di.c+'">'+di.t+'</div>':'')+'</div><div class="big '+(x.sg>0?'pos':'neg')+'">'+money(x.a,p.cur)+'</div></div>'});
+ if(p.v>0)h+='<button class="btn hot" onclick="nudge('+i+')">'+T('nudge')+'</button>';
+ h+='<button class="btn" onclick="settlePerson('+i+')">'+T('settleAll')+'</button>';
+ sheet(av(p.name.toLowerCase(),p.name,32)+' '+esc(p.name),h)}
+function nudge(i){const p=S.pp[i],txt=T('nudgeTxt').replace('{n}',p.name).replace('{a}',money(p.v,p.cur)).replace('{g}',p.items.filter(x=>x.sg>0).map(x=>x.g.name).join(', '));vib(10);
+ if(navigator.share)navigator.share({text:txt}).catch(()=>{});else location.href='https://wa.me/?text='+encodeURIComponent(txt)}
+function settlePerson(i){const p=S.pp[i];if(!p)return;p.items.forEach(x=>{const f=x.sg>0?x.o:x.me,to=x.sg>0?x.me:x.o;x.g.expenses.push({id:uid(),title:T('refund'),amount:x.a,payer:f,split:[to],date:today(),tx:1});if(x.g.due)delete x.g.due[x.o]});
+ vib([10,40,10]);S.fx=1;closeSheet();save();award(['b3']);render()}
+function viewAct(){const a=[];S.groups.forEach(g=>g.expenses.forEach(e=>a.push({g,e})));a.sort((x,y)=>y.e.date.localeCompare(x.e.date)||y.e.id.localeCompare(x.e.id));
+ if(!a.length)return '<div class="card mut" style="text-align:center">'+T('noAct')+'</div>';
+ return a.slice(0,40).map(({g,e},i)=>'<div class="card row"'+st(i)+' onclick="openGroup(\''+g.id+'\')" style="cursor:pointer"><div class="emoji sm">'+(e.tx?'↔️':CATS[catOf(e)][0])+'</div><div class="grow"><div style="font-weight:600">'+(e.tx?esc(mName(g,e.payer))+' → '+esc(mName(g,e.split[0])):esc(e.title))+'</div><div class="mut">'+esc(g.emoji+' '+g.name)+' · '+fdate(e.date)+'</div></div><div class="big'+(e.tx?' pos':'')+'">'+money(e.amount,g.cur)+'</div></div>').join('')}
 function lateBadge(n){return '<div class="lateb">⚠️ '+T('lateB').replace('{n}',n)+'</div>'}
 function dueRow(g,id){const d=dueOf(g,id),di=d?dueInfo(d):null;
  return '<div class="row" style="margin-top:8px"><label class="btn sec sm dt" aria-label="'+esc(T('dueSet'))+'">📅 '+(d?'':T('dueSet'))+'<input type="date" value="'+d+'" onchange="setDue(\''+id+'\',this.value)"></label>'+(di?'<div class="due grow '+di.c+'">'+di.t+'</div><button class="ib" aria-label="'+esc(T('dueClr'))+'" onclick="setDue(\''+id+'\',\'\')">✕</button>':'')+'</div>'}
