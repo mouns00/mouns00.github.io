@@ -13,6 +13,13 @@ es:{me:'Yo',yourName:'Tu nombre',others:'Los demás',addPh:'Añadir un nombre',g
 ar:{me:'أنا',yourName:'اسمك',others:'الآخرون',addPh:'أضف اسماً',groupPh:'مثال: عطلة في مرسيليا',create:'إنشاء المجموعة',emoji:'رمز',stats:'إحصاءات',totalGroup:'مجموع المجموعة',avgPer:'المتوسط للشخص',byCat:'حسب الفئة',banker:'بنك المجموعة',hasPaid:'دفع',biggest:'أكبر مصروف',noStats:'أضف مصاريف لعرض الإحصاءات.',allSettled:'كل شيء مسدَّد!',allSettledTxt:'لا أحد يدين لأحد بشيء.',badges:'الشارات',locked:'مقفلة',newBadge:'شارة جديدة!',settings:'الإعدادات',category:'الفئة',titlePh:'العنوان (اختياري)',emptyHint:'اضغط + لإضافة مصروف.',need:'المبلغ والأشخاص مطلوبان',addExp:'إضافة مصروف',nameReq:'أعطِ المجموعة اسماً',cFood:'مطعم',cGroc:'تسوق',cTrans:'مواصلات',cHome:'سكن',cFun:'ترفيه',cOther:'أخرى',n_b1:'أول مجموعة',d_b1:'أنشئ مجموعة',n_b5:'أول مصروف',d_b5:'أضف مصروفاً',n_b2:'10 مصاريف',d_b2:'أضف 10 مصاريف',n_b3:'كل شيء مسدَّد',d_b3:'سدّد كل الديون في مجموعة',n_b4:'جوّال',d_b4:'استخدم 3 عملات مختلفة',n_b6:'شلّة كبيرة',d_b6:'مجموعة من 5 أشخاص أو أكثر'}
 };
 Object.keys(N).forEach(k=>Object.assign(I18N[k],N[k]));
+const N2={
+fr:{meBtn:'C’est moi',meOn:'Moi ✓',owedTot:'On te doit au total',oweTot:'Tu dois au total',allClear:'Tout est réglé 🎉',whoOwes:'Qui te doit',dueSet:'Date limite',dueBy:'à payer avant le',dueClr:'Effacer la date',late1:'En retard de 1 jour',lateN:'En retard de {n} jours',lateB:'{n} en retard',before:'avant le'},
+en:{meBtn:'That’s me',meOn:'Me ✓',owedTot:'You are owed in total',oweTot:'You owe in total',allClear:'All settled 🎉',whoOwes:'Who owes you',dueSet:'Due date',dueBy:'to pay before',dueClr:'Clear date',late1:'1 day late',lateN:'{n} days late',lateB:'{n} overdue',before:'by'},
+es:{meBtn:'Soy yo',meOn:'Yo ✓',owedTot:'Te deben en total',oweTot:'Debes en total',allClear:'Todo saldado 🎉',whoOwes:'Quién te debe',dueSet:'Fecha límite',dueBy:'pagar antes del',dueClr:'Borrar la fecha',late1:'1 día de retraso',lateN:'{n} días de retraso',lateB:'{n} con retraso',before:'antes del'},
+ar:{meBtn:'هذا أنا',meOn:'أنا ✓',owedTot:'المبلغ المستحق لك',oweTot:'المبلغ الذي عليك',allClear:'كل شيء مسدَّد 🎉',whoOwes:'من يدين لك',dueSet:'الموعد النهائي',dueBy:'يُدفع قبل',dueClr:'مسح التاريخ',late1:'متأخر يوماً واحداً',lateN:'متأخر {n} أيام',lateB:'{n} متأخرة',before:'قبل'}
+};
+Object.keys(N2).forEach(k=>Object.assign(I18N[k],N2[k]));
 const L=((typeof navigator!=='undefined'&&navigator.language||'fr').slice(0,2).toLowerCase());
 const lang=I18N[L]?L:'fr';
 const T=k=>I18N[lang][k]||I18N.fr[k]||k;
@@ -52,7 +59,19 @@ function balances(g){const b={};g.members.forEach(m=>b[m.id]=0);
 function settle(b){const cr=[],de=[];Object.keys(b).forEach(id=>{if(b[id]>0)cr.push([id,b[id]]);else if(b[id]<0)de.push([id,-b[id]])});
  const out=[];while(cr.length&&de.length){cr.sort((x,y)=>y[1]-x[1]);de.sort((x,y)=>y[1]-x[1]);const a=Math.min(cr[0][1],de[0][1]);out.push({from:de[0][0],to:cr[0][0],amount:a});cr[0][1]-=a;de[0][1]-=a;if(!cr[0][1])cr.shift();if(!de[0][1])de.shift()}return out}
 function banker(g){const p={};real(g).forEach(e=>p[e.payer]=(p[e.payer]||0)+e.amount);let best=null;g.members.forEach(m=>{if(p[m.id]&&(!best||p[m.id]>best.v))best={m,v:p[m.id]}});return best}
-if(typeof module!=='undefined')module.exports={shares,balances,settle,toCents,guess};
+
+/* ---- « moi », totaux et dates limites ---- */
+const ME_RE=/^(moi|me|yo|أنا)$/i;
+function meId(g){if(!g||!g.members||!g.members.length)return null;if(g.me&&g.members.some(m=>m.id===g.me))return g.me;const m=g.members.find(m=>ME_RE.test(String(m.name).trim()));return (m||g.members[0]).id}
+function daysTo(d,now){const a=new Date(d+'T12:00:00'),b=now?new Date(now+'T12:00:00'):new Date();b.setHours(12,0,0,0);return Math.round((a-b)/864e5)}
+function dueOf(g,id){const d=g.due&&g.due[id];return /^\d{4}-\d{2}-\d{2}$/.test(d||'')?d:''}
+function totals(groups,now){const cur={},owedBy=[];let late=0;
+ groups.forEach(g=>{const b=balances(g),me=meId(g),tr=settle(b);if(!me)return;const v=b[me]||0,c=cur[g.cur]||(cur[g.cur]={pos:0,neg:0});if(v>0)c.pos+=v;else if(v<0)c.neg+=-v;
+  tr.forEach(t=>{const d=dueOf(g,t.from);if(d&&daysTo(d,now)<0)late++;if(t.to===me)owedBy.push({gid:g.id,gname:g.name,gemoji:g.emoji,cur:g.cur,from:t.from,name:mName(g,t.from),amount:t.amount,due:d})})});
+ owedBy.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')||y.amount-x.amount);return{cur,owedBy,late}}
+function dueInfo(d){const n=daysTo(d);if(n<0)return{c:'late',t:(n===-1?T('late1'):T('lateN').replace('{n}',-n))};return{c:n<=3?'soon':'',t:T('dueBy')+' '+fdate(d)}}
+function sdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(lang,{day:'2-digit',month:'2-digit'})}catch(e){return d}}
+if(typeof module!=='undefined')module.exports={shares,balances,settle,toCents,guess,meId,totals,daysTo};
 
 /* ---- effets ---- */
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -80,10 +99,23 @@ function viewHome(){
  if(!S.groups.length){
   h+='<div class="hero"><div class="logo">💸</div><h2>'+T('welcome')+'</h2><div class="mut">'+T('welcomeTxt')+'</div><div class="ex">'+T('example')+'</div></div><button class="btn" onclick="groupForm()">'+T('first')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>';
  }else{
+  h+=homeCard();
   S.groups.forEach((x,i)=>{h+='<div class="card row"'+st(i)+' onclick="openGroup(\''+x.id+'\')" style="cursor:pointer"><div class="emoji">'+esc(x.emoji)+'</div><div class="grow"><div class="big">'+esc(x.name)+'</div><div class="mut">'+x.members.length+' '+T('people')+' · '+real(x).length+' '+T('expenses').toLowerCase()+' · '+money(total(x),x.cur)+'</div></div></div>'});
   h+='<button class="btn" onclick="groupForm()">+ '+T('newGroup')+'</button><button class="btn sec" onclick="importFile()">📥 '+T('import')+'</button>';
  }
  return h}
+function homeCard(){
+ const t=totals(S.groups),ks=Object.keys(t.cur),po=ks.filter(k=>t.cur[k].pos>0),ne=ks.filter(k=>t.cur[k].neg>0);
+ if(!po.length&&!ne.length)return '<div class="card tot"><div class="big" style="text-align:center">'+T('allClear')+'</div></div>'+(t.late?lateBadge(t.late):'');
+ const ln=(arr,f,p,cls)=>arr.length?arr.map(k=>'<div class="huge '+cls+'" data-count="'+t.cur[k][f]+'" data-k="'+p+k+'" data-cur="'+k+'">'+money(t.cur[k][f],k)+'</div>').join(''):'<div class="huge mut">'+money(0,S.groups[0].cur)+'</div>';
+ let h='<div class="card tot"><div class="mut">'+T('owedTot')+'</div>'+ln(po,'pos','o','pos')+'<div class="mut" style="margin-top:12px">'+T('oweTot')+'</div>'+ln(ne,'neg','d','neg')+'</div>'+(t.late?lateBadge(t.late):'');
+ if(t.owedBy.length){h+='<h3>'+T('whoOwes')+'</h3>';t.owedBy.forEach((o,i)=>{const di=o.due?dueInfo(o.due):null;h+='<div class="card row"'+st(i)+' onclick="openGroup(\''+o.gid+'\')" style="cursor:pointer">'+av(o.from,o.name,40)+'<div class="grow"><div style="font-weight:600">'+esc(o.name)+'</div><div class="mut">'+esc(o.gemoji)+' '+esc(o.gname)+'</div>'+(di?'<div class="due '+di.c+'">'+di.t+'</div>':'')+'</div><div class="big pos">'+money(o.amount,o.cur)+'</div></div>'})}
+ return h}
+function lateBadge(n){return '<div class="lateb">⚠️ '+T('lateB').replace('{n}',n)+'</div>'}
+function dueRow(g,id){const d=dueOf(g,id),di=d?dueInfo(d):null;
+ return '<div class="row" style="margin-top:8px"><label class="btn sec sm dt" aria-label="'+esc(T('dueSet'))+'">📅 '+(d?'':T('dueSet'))+'<input type="date" value="'+d+'" onchange="setDue(\''+id+'\',this.value)"></label>'+(di?'<div class="due grow '+di.c+'">'+di.t+'</div><button class="ib" aria-label="'+esc(T('dueClr'))+'" onclick="setDue(\''+id+'\',\'\')">✕</button>':'')+'</div>'}
+function setDue(id,v){const g=G();if(!g)return;g.due=g.due||{};if(/^\d{4}-\d{2}-\d{2}$/.test(v))g.due[id]=v;else delete g.due[id];vib(10);save();render()}
+function setMe(id){const g=G();g.me=id;vib(10);save();render()}
 function shareBtn(){return '<button class="btn hot" onclick="shareSummary()">📤 '+T('share')+'</button>'}
 function viewGroup(g){
  const tot=total(g),tabs=[['exp','expenses'],['bal','balances'],['st','stats'],['mem','members']];
@@ -101,7 +133,7 @@ function viewGroup(g){
   g.members.forEach((m,i)=>{const v=b[m.id]||0,w=Math.round(Math.abs(v)/mx*100);h+='<div class="card"'+st(i)+'><div class="row">'+av(m.id,m.name)+'<div class="grow" style="font-weight:600">'+esc(m.name)+'<div class="mut">'+(v>0?T('owed'):v<0?T('owes'):'')+'</div></div><div class="big '+(v>0?'pos':v<0?'neg':'')+'">'+(v>0?'+':'')+money(v,g.cur)+'</div></div><div class="bar"><div class="half l"><i class="neg-f" style="width:'+(v<0?w:0)+'%"></i></div><div class="half"><i class="pos-f" style="width:'+(v>0?w:0)+'%"></i></div></div></div>'});
   h+='<h3>'+T('simplified')+'</h3>';
   if(!tr.length)h+='<div class="card mut" style="text-align:center">'+T('settled')+'</div>';
-  tr.forEach((t,i)=>{h+='<div class="card"'+st(i)+'><div class="row">'+mav(g,t.from,32)+'<span>→</span>'+mav(g,t.to,32)+'<div class="grow" style="font-weight:600">'+esc(mName(g,t.from))+' '+T('pays')+' '+esc(mName(g,t.to))+'</div></div><div class="row" style="margin-top:8px"><div class="big grow">'+money(t.amount,g.cur)+'</div><button class="btn sm" onclick="markPaid('+i+')">✔ '+T('markPaid')+'</button></div></div>'});
+  tr.forEach((t,i)=>{h+='<div class="card"'+st(i)+'><div class="row">'+mav(g,t.from,32)+'<span>→</span>'+mav(g,t.to,32)+'<div class="grow" style="font-weight:600">'+esc(mName(g,t.from))+' '+T('pays')+' '+esc(mName(g,t.to))+'</div></div><div class="row" style="margin-top:8px"><div class="big grow">'+money(t.amount,g.cur)+'</div><button class="btn sm" onclick="markPaid('+i+')">✔ '+T('markPaid')+'</button></div>'+dueRow(g,t.from)+'</div>'});
   h+=shareBtn()+'<button class="btn sec" onclick="exportGroup()">💾 '+T('export')+'</button>';
  }else if(S.tab==='st'){
   const ex=real(g);
@@ -115,7 +147,7 @@ function viewGroup(g){
   }
   h+=shareBtn();
  }else{
-  g.members.forEach((m,i)=>{h+='<div class="card row"'+st(i)+'>'+av(m.id,m.name,44)+'<div class="grow big">'+esc(m.name)+'</div><button class="del" aria-label="'+T('del')+'" onclick="delMember(\''+m.id+'\')">🗑️</button></div>'});
+  g.members.forEach((m,i)=>{h+='<div class="card row"'+st(i)+'>'+av(m.id,m.name,44)+'<div class="grow big">'+esc(m.name)+'</div><button class="chip'+(m.id===meId(g)?' on':'')+'" onclick="setMe(\''+m.id+'\')">'+(m.id===meId(g)?T('meOn'):T('meBtn'))+'</button><button class="del" aria-label="'+T('del')+'" onclick="delMember(\''+m.id+'\')">🗑️</button></div>'});
   h+='<label>'+T('memberName')+'</label><div class="row"><input id="mn" class="grow" maxlength="30" onkeydown="if(event.key===\'Enter\')addMember()"><button class="btn sm" style="padding:15px 16px" onclick="addMember()">'+T('addMember')+'</button></div>';
   h+='<button class="btn sec" style="margin-top:24px" onclick="importFile()">📥 '+T('import')+'</button><button class="btn sec" onclick="exportGroup()">💾 '+T('export')+'</button>';
  }
@@ -175,12 +207,13 @@ function saveExp(id){
  vib(10);save();closeSheet();render()}
 function delExp(id){if(!confirm(T('delExpQ')))return;const g=G();g.expenses=g.expenses.filter(x=>x.id!==id);save();closeSheet();render()}
 function markPaid(i){const g=G(),t=settle(balances(g))[i];if(!t)return;g.expenses.push({id:uid(),title:T('refund'),amount:t.amount,payer:t.from,split:[t.to],date:today(),tx:1});vib(10);
+ if(g.due&&!settle(balances(g)).some(x=>x.from===t.from))delete g.due[t.from];
  if(!settle(balances(g)).length){S.fx=1;save();award(['b3'])}else save();render()}
 function summaryText(g){
  const b=balances(g),tr=settle(b),tot=total(g),bk=banker(g);
  let s=g.emoji+' '+g.name+'\n💰 '+T('total')+': '+money(tot,g.cur)+'\n📊 '+T('avgPer')+': '+money(Math.round(tot/Math.max(1,g.members.length)),g.cur)+'\n\n';
  g.members.forEach(m=>{const v=b[m.id]||0;s+=(v>0?'🟢':v<0?'🔴':'⚪')+' '+m.name+': '+(v>0?'+':'')+money(v,g.cur)+'\n'});
- s+='\n🔁 '+T('simplified')+'\n'+(tr.length?tr.map(t=>'👉 '+mName(g,t.from)+' '+T('pays')+' '+mName(g,t.to)+': '+money(t.amount,g.cur)).join('\n'):'🎉 '+T('allSettled'));
+ s+='\n🔁 '+T('simplified')+'\n'+(tr.length?tr.map(t=>'👉 '+mName(g,t.from)+' '+T('pays')+' '+mName(g,t.to)+': '+money(t.amount,g.cur)+(dueOf(g,t.from)?' — '+T('before')+' '+sdate(dueOf(g,t.from)):'')).join('\n'):'🎉 '+T('allSettled'));
  if(bk)s+='\n\n🏦 '+T('banker')+': '+bk.m.name;
  return s+'\n\n'+T('app')+' — https://mouns00.github.io/qdq/'}
 async function shareSummary(){
@@ -199,7 +232,7 @@ function importFile(){
   if(j.app!=='qdq'||!g||!Array.isArray(g.members)||!Array.isArray(g.expenses)||typeof g.name!=='string')throw 0;
   const ok=CURS.some(c=>c[1]===g.cur);
   const clean={id:sid(g.id||uid()),name:g.name.slice(0,40),emoji:String(g.emoji||'💰').slice(0,4),cur:ok?g.cur:'EUR',
-   members:g.members.map(m=>({id:sid(m.id),name:String(m.name).slice(0,30)})),
+   members:g.members.map(m=>({id:sid(m.id),name:String(m.name).slice(0,30)})),me:g.me?sid(g.me):undefined,due:Object.fromEntries(Object.entries(g.due&&typeof g.due==='object'?g.due:{}).filter(([k,v])=>/^\d{4}-\d{2}-\d{2}$/.test(v)).map(([k,v])=>[sid(k),v])),
    expenses:g.expenses.map(e=>({id:sid(e.id||uid()),title:String(e.title||'').slice(0,60),amount:Math.round(+e.amount)||0,payer:sid(e.payer),split:(e.split||[]).map(sid),date:String(e.date||today()).slice(0,10),cat:CATS[e.cat]?e.cat:undefined,tx:e.tx?1:undefined}))};
   const k=S.groups.findIndex(x=>x.id===clean.id);if(k>=0)S.groups[k]=clean;else S.groups.push(clean);
   S.cur=clean.id;S.tab='exp';save();render();toast(T('imported'))}catch(e){toast(T('bad'))}};r.readAsText(f)};

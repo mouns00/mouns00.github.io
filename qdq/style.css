@@ -73,3 +73,8 @@ input:focus,select:focus{outline:2px solid var(--acc)}
 @keyframes float{50%{transform:translateY(-8px)}}
 @keyframes badge{from{transform:translate(-50%,-40px) scale(.5);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.card.tot{background:linear-gradient(135deg,#17382a,var(--card));border-color:#2c5a43}
+.due{font-size:13px;color:var(--mut,#9aa7a0)}.due.soon{color:#f5a524;font-weight:600}.due.late{color:var(--red);font-weight:700}
+.lateb{background:var(--red);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;margin:0 0 12px;display:inline-block}
+.btn.dt{position:relative;overflow:hidden;cursor:pointer}.btn.dt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
