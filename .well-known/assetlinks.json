@@ -22,6 +22,7 @@
       "namespace": "android_app",
       "package_name": "io.github.mouns00.mounsai",
       "sha256_cert_fingerprints": [
+        "41:B8:E7:88:31:BF:21:A7:9E:AD:BF:78:EC:C0:80:60:70:10:EC:01:78:AC:27:C2:CE:68:07:DF:5E:D0:DE:7D",
         "53:93:4D:A3:79:92:16:DE:7F:4F:48:BB:26:14:AB:0E:0E:12:EC:34:11:B9:89:7A:C0:C9:7D:7B:F7:4F:46:39",
         "75:40:93:4A:23:B5:0C:E2:CD:72:74:E3:89:8B:35:79:FD:72:3E:06:64:B9:97:63:B1:48:E8:0B:DD:F1:FE:F0",
         "DE:0C:89:3B:BD:69:58:2A:54:38:E6:45:8C:87:59:F7:33:5D:04:DF:14:D5:7A:BE:14:65:BD:D4:2C:55:9F:BB",
@@ -37,6 +38,7 @@
       "namespace": "android_app",
       "package_name": "io.github.mouns00.quidoitquoi",
       "sha256_cert_fingerprints": [
+        "28:42:CD:1D:A4:FC:8E:09:34:FA:59:66:25:66:F9:36:F6:0F:44:38:28:B1:5D:21:31:F0:9D:72:59:A9:64:4A",
         "53:93:4D:A3:79:92:16:DE:7F:4F:48:BB:26:14:AB:0E:0E:12:EC:34:11:B9:89:7A:C0:C9:7D:7B:F7:4F:46:39",
         "75:40:93:4A:23:B5:0C:E2:CD:72:74:E3:89:8B:35:79:FD:72:3E:06:64:B9:97:63:B1:48:E8:0B:DD:F1:FE:F0",
         "DE:0C:89:3B:BD:69:58:2A:54:38:E6:45:8C:87:59:F7:33:5D:04:DF:14:D5:7A:BE:14:65:BD:D4:2C:55:9F:BB",
