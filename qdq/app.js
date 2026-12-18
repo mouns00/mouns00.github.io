@@ -20,9 +20,16 @@ es:{meBtn:'Soy yo',meOn:'Yo ✓',owedTot:'Te deben en total',oweTot:'Debes en to
 ar:{meBtn:'هذا أنا',meOn:'أنا ✓',owedTot:'المبلغ المستحق لك',oweTot:'المبلغ الذي عليك',allClear:'كل شيء مسدَّد 🎉',whoOwes:'من يدين لك',dueSet:'الموعد النهائي',dueBy:'يُدفع قبل',dueClr:'مسح التاريخ',late1:'متأخر يوماً واحداً',lateN:'متأخر {n} أيام',lateB:'{n} متأخرة',before:'قبل'}
 };
 Object.keys(N2).forEach(k=>Object.assign(I18N[k],N2[k]));
-const L=((typeof navigator!=='undefined'&&navigator.language||'fr').slice(0,2).toLowerCase());
-const lang=I18N[L]?L:'fr';
-const T=k=>I18N[lang][k]||I18N.fr[k]||k;
+if(typeof I18X!=="undefined")Object.keys(I18X).forEach(k=>{I18N[k]=Object.assign(I18N[k]||{},I18X[k])});
+const RTL=['ar','he','fa','ur'];
+const LK='qdq.lang';
+const nav=typeof navigator!=='undefined'?navigator:{};
+let pref='';try{pref=localStorage.getItem(LK)||''}catch(e){}
+const cands=pref&&I18N[pref]?[pref]:[].concat(nav.languages||[],nav.language||[]);
+const base=x=>String(x).toLowerCase().split(/[-_]/)[0].replace(/^iw$/,'he').replace(/^in$/,'id').replace(/^ji$/,'yi');
+const lang=(()=>{for(const c of cands){const b=base(c);if(I18N[b])return b}return 'en'})();
+const LOC=(()=>{if(pref&&I18N[pref])return pref;for(const c of cands)if(I18N[base(c)])return String(c).replace('_','-');return 'en'})();
+const T=k=>I18N[lang][k]||I18N.en[k]||I18N.fr[k]||k;
 const CURS=[['€','EUR'],['$','USD'],['£','GBP'],['MAD','MAD'],['DZD','DZD'],['TND','TND'],['CHF','CHF']];
 const KEY='qdq.v1',BK='qdq.badges';
 const RM=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -47,9 +54,9 @@ const av=(id,name,sz)=>'<span class="av" style="background:'+hue(id)+(sz?';width
 const mav=(g,id,sz)=>av(id,mName(g,id),sz);
 const real=g=>g.expenses.filter(e=>!e.tx);
 const total=g=>real(g).reduce((a,e)=>a+e.amount,0);
-function money(c,cur){try{return new Intl.NumberFormat(lang,{style:'currency',currency:cur,minimumFractionDigits:2,maximumFractionDigits:2}).format(c/100)}catch(e){return (c/100).toFixed(2)+' '+cur}}
+function money(c,cur){try{return new Intl.NumberFormat(LOC,{style:'currency',currency:cur,minimumFractionDigits:2,maximumFractionDigits:2}).format(c/100)}catch(e){return (c/100).toFixed(2)+' '+cur}}
 function toCents(s){const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?Math.round(v*100):0}
-function fdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(lang,{day:'numeric',month:'short'})}catch(e){return d}}
+function fdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(LOC,{day:'numeric',month:'short'})}catch(e){return d}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 /* ---- logique des soldes (entiers en centimes) ---- */
@@ -70,7 +77,7 @@ function totals(groups,now){const cur={},owedBy=[];let late=0;
   tr.forEach(t=>{const d=dueOf(g,t.from);if(d&&daysTo(d,now)<0)late++;if(t.to===me)owedBy.push({gid:g.id,gname:g.name,gemoji:g.emoji,cur:g.cur,from:t.from,name:mName(g,t.from),amount:t.amount,due:d})})});
  owedBy.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9')||y.amount-x.amount);return{cur,owedBy,late}}
 function dueInfo(d){const n=daysTo(d);if(n<0)return{c:'late',t:(n===-1?T('late1'):T('lateN').replace('{n}',-n))};return{c:n<=3?'soon':'',t:T('dueBy')+' '+fdate(d)}}
-function sdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(lang,{day:'2-digit',month:'2-digit'})}catch(e){return d}}
+function sdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString(LOC,{day:'2-digit',month:'2-digit'})}catch(e){return d}}
 if(typeof module!=='undefined')module.exports={shares,balances,settle,toCents,guess,meId,totals,daysTo};
 
 /* ---- effets ---- */
@@ -90,7 +97,7 @@ function checkBadges(){const gs=S.groups,ne=gs.reduce((a,g)=>a+real(g).length,0)
 function sheet(title,html){closeSheet();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML='<div class="sheet"><div class="row"><h3 class="grow">'+title+'</h3><button class="ib" aria-label="'+esc(T('cancel'))+'" onclick="closeSheet()">✕</button></div>'+html+'</div>';o.addEventListener('click',e=>{if(e.target===o)closeSheet()});document.body.appendChild(o)}
 function closeSheet(){const o=$('#ov');if(o)o.remove()}
 function render(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=T('app');
+ document.documentElement.lang=lang;document.documentElement.dir=RTL.includes(lang)?'rtl':'ltr';document.title=T('app');
  const g=G();$('#app').innerHTML=g?viewGroup(g):viewHome();animCount();
  if(S.fx){S.fx=0;confetti()}}
 const st=i=>' style="--i:'+Math.min(i,10)+'"';
@@ -119,7 +126,7 @@ function setMe(id){const g=G();g.me=id;vib(10);save();render()}
 function shareBtn(){return '<button class="btn hot" onclick="shareSummary()">📤 '+T('share')+'</button>'}
 function viewGroup(g){
  const tot=total(g),tabs=[['exp','expenses'],['bal','balances'],['st','stats'],['mem','members']];
- let h='<header><button class="ib" onclick="openGroup(null)">'+(lang==='ar'?'→':'←')+'</button><h1>'+esc(g.emoji)+' '+esc(g.name)+'</h1><button class="ib" onclick="groupForm(\''+g.id+'\')">✏️</button></header>';
+ let h='<header><button class="ib" onclick="openGroup(null)">'+(RTL.includes(lang)?'→':'←')+'</button><h1>'+esc(g.emoji)+' '+esc(g.name)+'</h1><button class="ib" onclick="groupForm(\''+g.id+'\')">✏️</button></header>';
  h+='<div class="tabs">'+tabs.map(([k,n])=>'<button class="'+(S.tab===k?'on':'')+'" onclick="setTab(\''+k+'\')">'+T(n)+'</button>').join('')+'</div>';
  if(S.tab==='exp'){
   h+='<div class="card row hi"><div class="grow mut">'+T('total')+'</div><div class="big" data-count="'+tot+'" data-k="t'+g.id+'" data-cur="'+g.cur+'">'+money(tot,g.cur)+'</div></div>';
@@ -154,8 +161,9 @@ function viewGroup(g){
  return h}
 function openGroup(id){S.cur=id;S.tab='exp';render();scrollTo(0,0)}
 function setTab(t){S.tab=t;vib(10);render()}
+function setLang(v){try{v?localStorage.setItem(LK,v):localStorage.removeItem(LK)}catch(e){}location.reload()}
 function settings(){const have=getB();
- sheet('⚙️ '+T('settings'),'<h3 style="margin:14px 0 8px">🏅 '+T('badges')+'</h3><div class="bg">'+BADGES.map(([i,e])=>'<div class="b'+(have[i]?' got':'')+'"><div class="bi">'+(have[i]?e:'🔒')+'</div><b>'+esc(T('n_'+i))+'</b><div class="mut" style="font-size:12px">'+esc(have[i]?T('d_'+i):T('locked')+' · '+T('d_'+i))+'</div></div>').join('')+'</div><a class="btn sec" href="privacy.html" style="text-decoration:none;text-align:center;margin-top:16px">🔒 '+T('privacy')+'</a>')}
+ sheet('⚙️ '+T('settings'),'<h3 style="margin:14px 0 8px">🏅 '+T('badges')+'</h3><div class="bg">'+BADGES.map(([i,e])=>'<div class="b'+(have[i]?' got':'')+'"><div class="bi">'+(have[i]?e:'🔒')+'</div><b>'+esc(T('n_'+i))+'</b><div class="mut" style="font-size:12px">'+esc(have[i]?T('d_'+i):T('locked')+' · '+T('d_'+i))+'</div></div>').join('')+'</div><label>🌐 '+T('langLbl')+'</label><select id="lg" onchange="setLang(this.value)"><option value=""'+(pref?'':' selected')+'>'+T('auto')+'</option>'+Object.keys(I18N_NAMES).map(k=>'<option value="'+k+'"'+(k===pref?' selected':'')+'>'+I18N_NAMES[k]+'</option>').join('')+'</select><a class="btn sec" href="privacy.html" style="text-decoration:none;text-align:center;margin-top:16px">🔒 '+T('privacy')+'</a>')}
 
 /* ---- groupe ---- */
 let GF={emoji:EMO[0],others:[]};
