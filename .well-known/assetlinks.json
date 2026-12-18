@@ -28,5 +28,20 @@
         "7E:34:92:40:A1:AC:34:45:C8:2D:42:12:FE:BD:0E:19:95:25:74:C4:7B:9D:FE:EA:90:74:DC:9E:2C:13:07:A0"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mouns00.quidoitquoi",
+      "sha256_cert_fingerprints": [
+        "53:93:4D:A3:79:92:16:DE:7F:4F:48:BB:26:14:AB:0E:0E:12:EC:34:11:B9:89:7A:C0:C9:7D:7B:F7:4F:46:39",
+        "75:40:93:4A:23:B5:0C:E2:CD:72:74:E3:89:8B:35:79:FD:72:3E:06:64:B9:97:63:B1:48:E8:0B:DD:F1:FE:F0",
+        "DE:0C:89:3B:BD:69:58:2A:54:38:E6:45:8C:87:59:F7:33:5D:04:DF:14:D5:7A:BE:14:65:BD:D4:2C:55:9F:BB",
+        "7E:34:92:40:A1:AC:34:45:C8:2D:42:12:FE:BD:0E:19:95:25:74:C4:7B:9D:FE:EA:90:74:DC:9E:2C:13:07:A0"
+      ]
+    }
   }
 ]
