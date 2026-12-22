@@ -54,6 +54,7 @@
       "namespace": "android_app",
       "package_name": "io.github.mouns00.amine",
       "sha256_cert_fingerprints": [
+        "D1:39:79:25:99:E8:34:76:4E:1D:53:84:59:5A:98:54:61:A7:AF:72:39:C9:95:F5:D4:DA:02:5D:84:89:C9:20",
         "E1:EA:91:7B:2B:28:2F:47:67:8F:67:D2:1F:AB:81:F0:2F:E4:E4:EB:55:8A:8D:2D:F0:17:56:83:BE:55:3F:FD"
       ]
     }
