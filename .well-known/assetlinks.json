@@ -45,5 +45,17 @@
         "7E:34:92:40:A1:AC:34:45:C8:2D:42:12:FE:BD:0E:19:95:25:74:C4:7B:9D:FE:EA:90:74:DC:9E:2C:13:07:A0"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mouns00.amine",
+      "sha256_cert_fingerprints": [
+        "E1:EA:91:7B:2B:28:2F:47:67:8F:67:D2:1F:AB:81:F0:2F:E4:E4:EB:55:8A:8D:2D:F0:17:56:83:BE:55:3F:FD"
+      ]
+    }
   }
 ]
