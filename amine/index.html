@@ -142,6 +142,8 @@ h1 span,#enter b{color:#a9a0ff}
 #hello .txt{list-style:none;padding:0;counter-reset:e}#hello .txt li{counter-increment:e;display:flex;gap:12px;align-items:center;background:var(--field);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:15px;line-height:1.35}
 #hello .txt li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:99px;background:var(--c);color:#0c0828;font-weight:600;display:grid;place-items:center}
 @media(max-width:439px){h1 span{display:none}}
+@font-face{font-family:Corm;src:url(f/corm.woff2);font-display:swap}
+@font-face{font-family:Corm;src:url(f/corm-ext.woff2);font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
 /* boutons simples : grands, nommés, bien visibles */
 :root{--soft:#d3d5f7}
 header{gap:8px}header .hd{width:58px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border-radius:18px}
@@ -149,7 +151,15 @@ header .hd::before{content:none}#mute::after,#burger::after,#bell::after{content
 #bell.new::after{position:static;width:auto;height:auto;background:none;color:#ff8d82}#bell.new::before{content:'';position:absolute;top:6px;inset-inline-end:10px;width:12px;height:12px;border-radius:9px;background:#ff6b5e}
 .act{flex-wrap:wrap}#amine{order:-1;flex:1 0 100%;min-height:72px;font-size:28px}
 .act .rd{flex:1;width:auto;min-height:56px}.act .rd::after{font-size:13px;color:var(--ink)}
-#r2 button{min-height:56px;font-size:16px}
+#r2 button{min-height:44px;font-size:14px}
+/* la doua d'abord ; partager et soutenir en petit, sur la même ligne que passer */
+#read{display:flex;flex-direction:column}#read>*{flex:none}#read .act,#read #r2{display:contents}
+#read{flex-flow:row wrap;column-gap:8px;row-gap:8px;align-content:flex-start}#read>#fold,#read>.tabs,#read>#card{flex:0 0 100%}
+#read #amine{order:1;flex:0 0 100%;min-height:64px;border-radius:99px}
+#read #typed:not([hidden]){order:2;flex:0 0 100%}
+#read #ask{order:3;flex:0 0 100%;min-height:58px;font:italic 600 27px/1.1 Corm,Amiri,serif;letter-spacing:.02em;color:#fff;border-radius:99px;background:linear-gradient(110deg,rgba(79,224,255,.16),rgba(192,123,255,.28));box-shadow:inset 0 0 0 1.5px rgba(170,150,255,.8),0 0 18px -6px #8a6bff}
+#read .act .rd,#read #next{order:4;flex:1 1 0!important;width:auto!important;min-width:0;height:auto;min-height:44px;padding:0 8px;border-radius:99px;display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:6px}
+#read .act .rd[hidden]{display:none!important}#read .act .rd svg{width:17px;height:17px}
 .tabs button{font-size:14px;color:var(--ink);min-height:56px;box-shadow:inset 0 0 0 1px rgba(150,130,255,.22)}
 #tour{position:fixed;inset:0;z-index:9}.ent #tour{display:none}
 #spot{position:fixed;border-radius:20px;border:2px solid var(--c);box-shadow:0 0 0 200vmax rgba(0,0,0,.72),0 0 24px var(--c);transition:all .3s}
@@ -280,6 +290,15 @@ de:"Gemeinsame Dua, für alle|Du hast vorerst zu allen Duas Amin gesagt. Bitte u
 const DAY={"fr": "Tu as déjà publié 20 douas en 24 heures. Tu pourras en publier d’autres demain.", "en": "You have already shared 20 duas in 24 hours. You can share more tomorrow.", "ar": "لقد نشرت 20 دعاءً خلال 24 ساعة. يمكنك نشر المزيد غدًا.", "es": "Ya has publicado 20 duas en 24 horas. Mañana podrás publicar más.", "tr": "24 saatte 20 dua paylaştın. Yarın yeniden paylaşabilirsin.", "id": "Kamu sudah membagikan 20 doa dalam 24 jam. Besok kamu bisa membagikan lagi.", "ur": "آپ 24 گھنٹوں میں 20 دعائیں شائع کر چکے ہیں۔ کل مزید شائع کر سکیں گے۔", "de": "Du hast in 24 Stunden schon 20 Duas geteilt. Morgen kannst du weitere teilen."};
 const RL={"fr": "Relancer|jours restants|Terminée|C’est reparti ! Ta doua refait le tour du monde.", "en": "Relaunch|days left|Ended|Off it goes! Your dua is travelling the world again.", "ar": "إعادة النشر|أيام متبقية|انتهت|انطلق دعاؤك من جديد حول العالم.", "es": "Relanzar|días restantes|Terminada|¡Allá va! Tu dua recorre el mundo de nuevo.", "tr": "Yeniden paylaş|gün kaldı|Sona erdi|Duan yeniden dünyayı dolaşıyor.", "id": "Bagikan ulang|hari tersisa|Berakhir|Doamu kembali mengelilingi dunia.", "ur": "دوبارہ بھیجیں|دن باقی|ختم|آپ کی دعا دوبارہ دنیا بھر میں جا رہی ہے۔", "de": "Neu starten|Tage übrig|Beendet|Los geht’s! Deine Dua reist wieder um die Welt."};
 const L3={fr:'pour sa mère|pour son père|pour son enfant|pour un proche',en:'for their mother|for their father|for their child|for a loved one',ar:'للأم|للأب|للطفل|لشخص عزيز',es:'por su madre|por su padre|por su hijo|por un ser querido',tr:'annesi için|babası için|çocuğu için|bir yakını için',id:'untuk ibunya|untuk ayahnya|untuk anaknya|untuk orang terkasih',ur:'والدہ کے لیے|والد کے لیے|بچے کے لیے|عزیز کے لیے',de:'für die Mutter|für den Vater|für das Kind|für jemand Nahes'};
+const WHO=['mother','father','child','friend','husband','wife','brother','sister'];
+const NW={fr:['Mon mari|Ma femme|Mon frère|Ma sœur','pour son mari|pour sa femme|pour son frère|pour sa sœur'],
+en:['My husband|My wife|My brother|My sister','for their husband|for their wife|for their brother|for their sister'],
+ar:['زوجي|زوجتي|أخي|أختي','للزوج|للزوجة|للأخ|للأخت'],
+es:['Mi marido|Mi mujer|Mi hermano|Mi hermana','por su marido|por su mujer|por su hermano|por su hermana'],
+tr:['Eşim (koca)|Eşim (hanım)|Erkek kardeşim|Kız kardeşim','kocası için|hanımı için|erkek kardeşi için|kız kardeşi için'],
+id:['Suamiku|Istriku|Saudaraku|Saudariku','untuk suaminya|untuk istrinya|untuk saudaranya|untuk saudarinya'],
+ur:['میرے شوہر|میری بیوی|میرا بھائی|میری بہن','شوہر کے لیے|بیوی کے لیے|بھائی کے لیے|بہن کے لیے'],
+de:['Mein Mann|Meine Frau|Mein Bruder|Meine Schwester','für den Ehemann|für die Ehefrau|für den Bruder|für die Schwester']};
 const D2={"fr":["Le mal m’a touché, mais Tu es le plus miséricordieux des miséricordieux.","Il n’y a de divinité que Toi. Gloire à Toi ! J’ai été du nombre des injustes.","Allah nous suffit, et quel excellent Garant !","Ô Allah, rien n’est facile sauf ce que Tu rends facile, et Tu rends facile la difficulté quand Tu le veux.","Seigneur, fais de nos conjoints et de nos enfants la joie de nos yeux, et fais de nous un modèle pour les pieux.","Seigneur, accorde-moi, de Ta part, une descendance bonne. Tu entends les prières.","Seigneur, fais-leur miséricorde, comme ils m’ont élevé tout petit.","Seigneur, augmente ma science.","Seigneur, j’ai grand besoin du bien que Tu fais descendre vers moi.","Ô Allah, que le licite me suffise face à l’illicite, et que Ta grâce me dispense de tout autre que Toi.","Ô Allah, Tu es Celui qui pardonne et Tu aimes pardonner, alors pardonne-moi.","Seigneur, ne laisse pas nos cœurs dévier après nous avoir guidés, et accorde-nous Ta miséricorde.","Seigneur, pardonne-moi, ainsi qu’à mes parents et aux croyants, le jour des comptes.","Ô Allah, accorde-lui un accueil généreux et élargis sa demeure.","Ô Allah, accorde-lui le Paradis et protège son âme du châtiment de la tombe.","Nous appartenons à Allah et c’est vers Lui que nous retournons.","C’est à Allah seul que je confie ma peine et mon chagrin.","Allah est le meilleur gardien, et Il est le plus miséricordieux des miséricordieux.","Seigneur, ne laisse dans nos cœurs aucune rancune envers les croyants.","Seigneur, fais-leur miséricorde, comme ils m’ont élevé tout petit."],
 "en":["Harm has touched me, and You are the Most Merciful of the merciful.","There is no god but You. Glory be to You! I was among the wrongdoers.","Allah is enough for us, the best to rely on.","O Allah, nothing is easy except what You make easy, and You make hardship easy when You will.","Our Lord, make our spouses and children a joy to our eyes, and make us an example for the righteous.","My Lord, grant me from Yourself good offspring. You hear every prayer.","My Lord, have mercy on them as they raised me when I was small.","My Lord, increase me in knowledge.","My Lord, I am in need of whatever good You send down to me.","O Allah, let what is lawful suffice me against what is unlawful, and by Your grace free me from needing anyone but You.","O Allah, You are Pardoning and love to pardon, so pardon me.","Our Lord, do not let our hearts stray after You have guided us, and grant us Your mercy.","Our Lord, forgive me, my parents and the believers on the Day of Reckoning.","O Allah, give them a generous welcome and make their resting place wide.","O Allah, admit them to Paradise and protect them from the punishment of the grave.","We belong to Allah, and to Him we return.","I take my sorrow and grief to Allah alone.","Allah is the best guardian, and the Most Merciful of the merciful.","Our Lord, leave no bitterness in our hearts towards those who believe.","My Lord, have mercy on them as they raised me when I was small."],
 "ar":["","","","","","","","","","","","","","","","","","","",""],
@@ -303,7 +322,7 @@ let S={};
 let T,cur,regions,timer,run=0;
 const QN={en:'Quran',ar:'القرآن',es:'Corán',tr:'Kur’an',id:'Al-Qur’an',ur:'قرآن',de:'Koran'},src=d=>DUA[d][3].replace('Coran',QN[S.lang]||'Coran').replace(/\d.*/,m=>'\u2066'+m+'\u2069');
 const country=c=>{try{return regions.of(c[1])}catch(e){return c[0]}};
-const arab=(d,w)=>w==='mother'&&DUA[d][4]||DUA[d][1],phon=(d,w)=>w==='mother'&&DUA[d][5]||DUA[d][2];
+const FEM=['mother','wife','sister'],arab=(d,w)=>FEM.includes(w)&&DUA[d][4]||DUA[d][1],phon=(d,w)=>FEM.includes(w)&&DUA[d][5]||DUA[d][2];
 
 // lien partagé : passer à la fiche Play Store quand l'appli y sera publique (en test fermé, elle est introuvable pour les non-testeurs)
 const APPURL='https://mouns00.github.io/amine/',LAPP={
@@ -333,7 +352,7 @@ async function flush(){while(S.pend.length){await rpc('say_amine',{p_id:S.pend[0
 const item=x=>({id:x.id,d:x.d,w:x.w,name:x.name,c:place(x.c),z:x.z,common:x.w==='common'}),Q={},loadQ=async d=>{Q[d]=(await rpc('feed',{p_door:d})).map(item)};
 // affiche la première doua de la file ; recharge la file quand elle est vide
 async function go(quiet){const d=S.door;if(!Q[d]?.length){$('card').classList.add('wait');try{await loadQ(d)}catch(e){fail(e);if(d===S.door&&!cur)show(null);return}finally{$('card').classList.remove('wait')}if(d!==S.door)return}show(Q[d][0]||null,quiet)}
-const whoOf=p=>p.common?T.common:[p.name||T.anon,country(p.c)].join(' · ')+(p.w==='me'?'':' · '+(p.w==='all'?T.allw:L3[S.lang].split('|')[['mother','father','child','friend'].indexOf(p.w)]));
+const whoOf=p=>p.common?T.common:[p.name||T.anon,country(p.c)].join(' · ')+(p.w==='me'?'':' · '+(p.w==='all'?T.allw:(L3[S.lang]+'|'+(NW[S.lang]||NW.en)[1]).split('|')[WHO.indexOf(p.w)]));
 function show(p,quiet){cur=p;$('amine').disabled=!p;for(const i of ['flag','msg'])$(i).hidden=!p||p.common;$('send').hidden=!p;
  $('amine').textContent=T.amine;if(!p){if(S.door<3){$('amine').disabled=false;$('amine').textContent=T.goall}$('who').textContent='';$('ar').textContent='الحمد لله';$('tr').textContent=T.alld;$('src').textContent='';return size()}
  $('who').textContent=whoOf(p);$('ar').textContent=arab(p.d,p.w);$('tr').textContent=T.d[p.d]||phon(p.d,p.w);$('src').textContent=p.z&&!p.common?T.first:src(p.d);
@@ -341,8 +360,8 @@ function show(p,quiet){cur=p;$('amine').disabled=!p;for(const i of ['flag','msg'
 function form(){const all=DUA.map((d,i)=>i).filter(i=>S.door===3||DUA[i][0]===S.door),th=[...new Set(all.map(i=>TH[i]))].sort((a,b)=>a-b);if(!all.includes(S.d))S.d=all.find(i=>TH[i]===th[0]);
  const tn=TN[S.lang].split('|'),ds=all.filter(i=>TH[i]===TH[S.d]);$('themes').innerHTML=th.map(t=>`<button data-t="${t}" aria-pressed="${t===TH[S.d]}">${tn[t]}</button>`).join('');
  $('pick').innerHTML=ds.map(i=>`<button data-d="${i}" aria-pressed="${i===S.d}"><span class="ar" lang="ar" dir="rtl">${arab(i,S.w)}</span>${S.lang==='ar'?'':phon(i,S.w)+'<br>'+T.d[i]}<br><small>${src(i)}</small></button>`).join('');
- const ws=S.door?['mother','father','child','friend']:['me','mother','father','child','friend'];if(!ws.includes(S.w))S.w='mother';
- $('fw').hidden=$('chips').hidden=S.door===3;$('chips').innerHTML=ws.map(w=>`<button data-w="${w}" aria-pressed="${w===S.w}">${T[w]}</button>`).join('')}
+ const ws=S.door?WHO.filter(w=>w!=='friend').concat('friend'):['me',...WHO.filter(w=>w!=='friend'),'friend'];if(!ws.includes(S.w))S.w='mother';
+ $('fw').hidden=$('chips').hidden=S.door===3;$('chips').innerHTML=ws.map(w=>`<button data-w="${w}" aria-pressed="${w===S.w}">${T[w]||(NW[S.lang]||NW.en)[0].split('|')[WHO.indexOf(w)-4]}</button>`).join('')}
 function open(id){for(const s of ['read','write','mine','menu','hello'])$(s).hidden=s!==id;if(id!=='mine'){clearTimeout(timer);run++}size();if(id==='read'){if(history.state?.p)history.back()}else if(id!=='hello'&&!history.state?.p)history.pushState({p:1},'')}
 addEventListener('popstate',()=>{if(!$('hello').hidden)return;if(!$('menu').hidden&&view&&view!=='rep'&&view!=='support')menu('');else open('read')});
 addEventListener('keydown',e=>e.key==='Escape'&&$('hello').hidden&&$('read').hidden&&history.back());
@@ -488,18 +507,26 @@ const U={day:{value:null},night:{value:null},maps:{value:null},sky:{value:null},
 const vs='varying vec2 u;varying vec3 p;void main(){u=uv;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const globe=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:`
 varying vec2 u;varying vec3 p;uniform sampler2D day,night,maps;uniform vec3 sun,eye,fc;uniform float t,fl;
+float hs(vec3 q){q=fract(q*.3183+.1);q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float gr(vec3 q){return ns(q*90.)*.5+ns(q*190.)*.3+ns(q*410.)*.2;}
+vec3 sharp(sampler2D s,vec2 v){vec2 d=vec2(1./4096.,1./2048.);vec3 c=texture2D(s,v).rgb;return max(c*2.6-.4*(texture2D(s,v+vec2(d.x,0.)).rgb+texture2D(s,v-vec2(d.x,0.)).rgb+texture2D(s,v+vec2(0.,d.y)).rgb+texture2D(s,v-vec2(0.,d.y)).rgb),0.);}
 void main(){vec3 n=normalize(p),e=normalize(eye-p);vec3 E=normalize(vec3(n.z,0.,-n.x)+1e-5),N=cross(n,E);
  vec2 px=vec2(1./2048.,1./1024.);float h=texture2D(maps,u).r;
  float hx=texture2D(maps,u+vec2(px.x,0.)).r-h,hy=texture2D(maps,u+vec2(0.,px.y)).r-h;
- vec3 b=normalize(n-(E*hx+N*hy)*3.5);
+ float w0=texture2D(maps,u).g,g0=gr(n),land=1.-w0;
+ float gx=gr(n+E*.003)-g0,gy=gr(n+N*.003)-g0;
+ vec3 b=normalize(n-(E*hx+N*hy)*7.-(E*gx+N*gy)*.55*land);
  vec2 cu=u+vec2(t*.00025,0.);float c=smoothstep(.08,.95,texture2D(maps,cu).b);
  float sh=texture2D(maps,cu+vec2(dot(sun,E),dot(sun,N))*.004).b;
  float d=dot(n,sun),lit=smoothstep(-.1,.28,d),w=texture2D(maps,u).g;
- vec3 a=texture2D(day,u).rgb;a=pow(a,vec3(.88))*1.18;a=mix(a,a*vec3(.75,1.,1.15),w*.5);
+ vec3 a=sharp(day,u);a*=1.+(g0-.5)*.45*land;a=pow(a,vec3(.88))*1.18;a=mix(a,a*vec3(.75,1.,1.15),w*.5);
  vec3 col=a*(max(dot(b,sun),0.)*1.12+.06)*(1.-sh*.4)*lit;
  float s=pow(max(dot(reflect(-sun,n),e),0.),38.)*w*lit;col+=vec3(1.,.86,.62)*s*.55*(1.-c);
- col=mix(col,vec3(1.)*(max(d,0.)*.95+.05)*lit,c*.82);
- vec3 ng=texture2D(night,u).rgb;col+=(pow(ng,vec3(1.3))*vec3(1.1,1.,.85)+vec3(1.,.72,.36)*pow(ng.r,1.1)*1.7+vec3(.004,.010,.016))*(1.-lit)*(1.-c*.55);
+ col=mix(col,vec3(1.)*(max(d,0.)*.95+.05)*lit,c*.6);
+ vec3 moon=normalize(e+E*-.7+N*.5);float mr=.35+.65*max(dot(b,moon),0.);
+ col+=(a*vec3(.62,.74,1.05)*mr*.62+vec3(.008,.022,.05)*w)*(1.-lit)+vec3(.10,.13,.22)*c*(1.-lit)*.45;
+ vec3 ng=sharp(night,u);col+=(pow(ng,vec3(1.3))*vec3(1.1,1.,.85)+vec3(1.,.72,.36)*pow(ng.r,1.1)*1.7+vec3(.004,.010,.016))*(1.-lit)*(1.-c*.35);
  col+=vec3(.95,.34,.10)*exp(-pow((d-.03)/.075,2.))*(.10+c*.3);
  float f=pow(1.-max(dot(n,e),0.),3.2);col+=vec3(.28,.58,1.)*f*(lit*.8+.10);
  col+=fc*fl*(f*.9+.05);gl_FragColor=vec4(col,1.);}`}));earth.add(globe);
@@ -531,8 +558,8 @@ function arc(a,b,col){const A=ll(a[2],a[3]),B=ll(b[2],b[3]),w=A.angleTo(B);if(w<
 function fly(c){tx=c[2]*rad-.42;const g=-Math.PI/2-c[3]*rad;tyy=ry+Math.atan2(Math.sin(g-ry),Math.cos(g-ry));idle=performance.now()+(still?600:3500);if(still){rx=tx;ry=tyy}}
 const G={x:0,y:0,d:0,w:1,h:1};let gx=0,gy=0;
 function size(){const w=innerWidth,h=innerHeight,p=[...document.querySelectorAll('.panel')].find(x=>!x.hidden),wide=w>=800,ph=p?p.offsetHeight:0;
- const vh=wide?h:Math.max(h-ph,h*.42)-104,vw=wide?w-480:w;R?.setPixelRatio(ratio);R?.setSize(w,h,false);cam.aspect=w/h;
- const rtl=document.documentElement.dir==='rtl',D=Math.min(vw*.98,vh*.97),f=1/Math.tan(16*rad);G.d=Math.sqrt(1+(f*h/D)**2);
+ const vh=wide?h:Math.max(h-ph,h*.42)-92,vw=wide?w-480:w;R?.setPixelRatio(ratio);R?.setSize(w,h,false);cam.aspect=w/h;
+ const rtl=document.documentElement.dir==='rtl',D=Math.min(vw*1.08,vh*1.06),f=1/Math.tan(16*rad);G.d=Math.sqrt(1+(f*h/D)**2);
  const ox=wide?(rtl?-240:240):0,oy=wide?-16:h/2-(100+vh/2);G.x=ox;G.y=oy;G.w=w;G.h=h}
 let zoom=1;const pt=new Map;let pinch=0;const cv=$('globe');
 let dn=0,mv=0;cv.addEventListener('pointerup',()=>{if(pt.size<=1&&mv<8&&performance.now()-dn<350&&!$('read').hidden)$('fold').click()},true);
@@ -543,7 +570,7 @@ cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0};
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.8,Math.min(3,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
 function sunset(){const s=sunPos();U.sun.value.copy(s);star.position.copy(s).multiplyScalar(40);halo.position.copy(star.position);let best=null,m=9;for(const c of CITY){const v=ll(c[2],c[3]),alt=Math.asin(v.dot(s)),east=new V(v.z,0,-v.x);if(s.dot(east)<0&&Math.abs(alt+.0145)<m){m=Math.abs(alt+.0145);best=c}}
  $('set').textContent=best?`${T.sunset} ${country(best)}`:''}
-let lt=performance.now(),slow=0,ratio=Math.min(devicePixelRatio,2);
+let lt=performance.now(),slow=0,ratio=Math.min(devicePixelRatio,2.5);
 function draw(now){const raw=now-lt,dt=Math.min(raw,60);lt=now;if(raw<250&&ratio>1.1){slow=raw>30?slow+1:Math.max(0,slow-1);if(slow>90){slow=0;ratio=Math.max(1,ratio*.8);R.setPixelRatio(ratio)}}const z=dist===1?1:1-Math.exp(-dt*.007);dist+=(G.d-dist)*z;gx+=(G.x-gx)*z;gy+=(G.y-gy)*z;cam.setViewOffset(G.w,G.h,gx,gy,G.w,G.h);if(tx!==null){const k=1-Math.exp(-dt*.0075);rx+=(tx-rx)*k;ry+=(tyy-ry)*k}
  if(now>idle){tx=tyy=null;if(!S.calm)ry+=dt*.00007}
  earth.rotation.set(rx,ry,0);cam.position.set(0,0,1+(dist-1)/zoom);earth.updateMatrixWorld();U.eye.value.copy(cam.position).applyMatrix4(earth.matrixWorld.clone().invert());
