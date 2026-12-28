@@ -141,7 +141,16 @@ h1 span,#enter b{color:#a9a0ff}
 #hb>h2,#hb>.lead{text-align:center}
 #hello .txt{list-style:none;padding:0;counter-reset:e}#hello .txt li{counter-increment:e;display:flex;gap:12px;align-items:center;background:var(--field);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:15px;line-height:1.35}
 #hello .txt li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:99px;background:var(--c);color:#0c0828;font-weight:600;display:grid;place-items:center}
-@media(max-width:370px){h1 span{display:none}}
+@media(max-width:439px){h1 span{display:none}}
+/* boutons simples : grands, nommés, bien visibles */
+:root{--soft:#d3d5f7}
+header{gap:8px}header .hd{width:58px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border-radius:18px}
+header .hd::before{content:none}#mute::after,#burger::after,#bell::after{content:attr(data-l);font-size:11px;line-height:1.1}
+#bell.new::after{position:static;width:auto;height:auto;background:none;color:#ff8d82}#bell.new::before{content:'';position:absolute;top:6px;inset-inline-end:10px;width:12px;height:12px;border-radius:9px;background:#ff6b5e}
+.act{flex-wrap:wrap}#amine{order:-1;flex:1 0 100%;min-height:72px;font-size:28px}
+.act .rd{flex:1;width:auto;min-height:56px}.act .rd::after{font-size:13px;color:var(--ink)}
+#r2 button{min-height:56px;font-size:16px}
+.tabs button{font-size:14px;color:var(--ink);min-height:56px;box-shadow:inset 0 0 0 1px rgba(150,130,255,.22)}
 #tour{position:fixed;inset:0;z-index:9}.ent #tour{display:none}
 #spot{position:fixed;border-radius:20px;border:2px solid var(--c);box-shadow:0 0 0 200vmax rgba(0,0,0,.72),0 0 24px var(--c);transition:all .3s}
 /* bulle « hologramme » : coins coupés, bord lumineux qui tourne */
@@ -288,7 +297,7 @@ const ALIAS={Paris:'Avignon',Algiers:'Alger',Riyadh:'Makkah',Toronto:'Montréal'
 const ZHOME=C(ALIAS[zone]||zone);let HOME=ZHOME||C('Avignon');
 // langue proposée à l'ouverture : celle du pays, sinon celle du téléphone
 const LC={fr:'FR SN ML BE CI GN KM',ar:'DZ MA TN EG SA SD AE IQ JO LB PS SY YE QA KW LY MR',es:'ES MX AR',tr:'TR',id:'ID',ur:'PK',de:'DE AT CH',en:'GB US NG KE ZA AU NZ'};
-const guess=()=>{const p=(navigator.language||'fr').slice(0,2);return ZHOME&&Object.keys(LC).find(l=>LC[l].split(' ').includes(ZHOME[1]))||(L[p]?p:'en')};
+const guess=()=>{const p=(navigator.language||'fr').slice(0,2);return L[p]?p:(ZHOME&&Object.keys(LC).find(l=>LC[l].split(' ').includes(ZHOME[1])))||'en'};
 const NEW={key:null,lang:null,door:3,name:'',w:'mother',d:0,city:null,rank:false,bg:true,fx:true,vib:true,calm:false,big:false,n1:false,n2:false,tot:0,dead:0,pend:[],read:0,seen:false,tip:0};
 let S={};
 let T,cur,regions,timer,run=0;
@@ -557,7 +566,8 @@ ur:'شیئر|حوصلہ|مینو|چھوڑیں|اگلا|سمجھ گیا|دعا پ
 de:'Teilen|Beistand|Menü|Überspringen|Weiter|Verstanden|Lies die Dua und tippe hier, um Amin zu sagen.|Wähle für wen: alle, Lebende, Verstorbene oder aus den Augen Verlorene.|Bitte auch du um eine Dua: Die ganze Welt sagt Amin.|Profil, Einstellungen und Hilfe findest du hier.'};
 const TT=['amine','tabs','ask','burger'];let tn=0;
 const tw=()=>(TOUR[S.lang]||TOUR.en).split('|');
-function labels(){const w=tw();['send','msg','burger'].forEach((i,n)=>$(i).dataset.l=w[n])}
+const HL={fr:'Son|Alertes',en:'Sound|Alerts',ar:'الصوت|التنبيهات',es:'Sonido|Avisos',tr:'Ses|Bildirim',id:'Suara|Notifikasi',ur:'آواز|اطلاعات',de:'Ton|Hinweise'};
+function labels(){const w=tw(),h=(HL[S.lang]||HL.en).split('|');['send','msg','burger'].forEach((i,n)=>$(i).dataset.l=w[n]);['mute','bell'].forEach((i,n)=>$(i).dataset.l=h[n])}
 function place_tip(){if($('tour').hidden)return;const r=$(TT[tn]).getBoundingClientRect(),p=$('spot').style,t=$('tip').style;
  p.left=r.left-5+'px';p.top=r.top-5+'px';p.width=r.width+10+'px';p.height=r.height+10+'px';
  const up=r.top>innerHeight/2;const G=64;t.top=up?'auto':r.bottom+G+'px';t.bottom=up?innerHeight-r.top+G+'px':'auto';
