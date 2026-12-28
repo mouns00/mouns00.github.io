@@ -110,8 +110,19 @@ label{display:block;font-size:14px;color:var(--soft)}label input{width:100%;marg
 #enter b{font:400 64px/1.2 Amiri,serif;color:var(--c)}#enter span{font-size:18px;animation:br 2.6s ease-in-out infinite}@keyframes br{50%{opacity:.45}}
 #inst{position:fixed;top:22px;left:50%;transform:translateX(-50%);background:var(--field);color:var(--c);border-radius:99px;padding:0 22px;white-space:nowrap}body:not(.ent) #inst{display:none}
 .ent .panel,.ent header,.ent #sun{display:none}
+body.ent .panel{display:none!important}
+#enter{justify-content:space-between;padding:max(9vh,env(safe-area-inset-top)) 16px 11vh;overflow:hidden;z-index:8;background:radial-gradient(circle at 50% 50%,transparent 30%,rgba(5,4,26,.55) 62%,#05041a 100%);transition:opacity .7s,transform .7s}
+#enter.bye{opacity:0;transform:scale(1.25);pointer-events:none}
+#enter b{font:400 clamp(76px,27vw,130px)/1.25 Amiri,serif;background:linear-gradient(100deg,#4fe0ff 10%,#fff 35%,#c07bff 55%,#fff 75%,#4fe0ff 90%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(125,107,255,.9));animation:shine 3.5s linear infinite,up 1.4s .3s both}
+#enter em{font:600 17px/1 "Readex Pro",sans-serif;font-style:normal;letter-spacing:.5em;color:#d9d6ff;margin:-4px 0 auto;animation:up 1.4s .8s both}
+#enter span{position:relative;font:italic 600 26px/1.2 Corm,Amiri,serif;color:#fff;padding:12px 30px;border-radius:99px;border:1.5px solid rgba(170,150,255,.8);box-shadow:0 0 26px -4px #8a6bff;background:rgba(17,12,48,.55);animation:up 1s 1.6s both,br 2.6s 2.6s ease-in-out infinite}
+#enter i{position:absolute;left:50%;top:50%;width:92vw;max-width:520px;aspect-ratio:1;border-radius:50%;border:1px solid rgba(130,160,255,.7);box-shadow:0 0 24px rgba(125,107,255,.5);translate:-50% -50%;opacity:0;animation:wave 4.5s 1s ease-out infinite}#enter i:nth-child(2){animation-delay:2.5s}#enter i:nth-child(3){animation-delay:4s}
+#enter u{position:absolute;bottom:0;left:0;width:3px;height:3px;border-radius:9px;color:#bfe9ff;box-shadow:7vw 8vh,19vw 30vh 0 1px #c9a8ff,31vw 4vh,44vw 46vh #c9a8ff,58vw 17vh 0 1px,69vw 38vh #c9a8ff,82vw 9vh,93vw 27vh 0 1px,12vw 58vh #c9a8ff,88vw 61vh;background:currentColor;animation:rise 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}@keyframes up{from{opacity:0;translate:0 24px;scale:.9}}@keyframes wave{0%{scale:.55;opacity:.9}100%{scale:1.7;opacity:0}}@keyframes rise{from{transform:translateY(30vh);opacity:0}25%{opacity:.9}to{transform:translateY(-50vh);opacity:0}}
+.rise .panel{animation:panel .8s cubic-bezier(.2,.9,.3,1.1) both}.rise header{animation:up .8s both}@keyframes panel{from{translate:0 100%}}
+@media(prefers-reduced-motion:reduce){#enter,#enter *{animation:none!important}#enter i,#enter u{display:none}}
 </style>
-<button id="enter" hidden><img src="logo.webp" alt="Amine آمين" width="200" height="200"><span></span></button>
+<button id="enter" hidden><i></i><i></i><i></i><u aria-hidden="true"></u><b lang="ar" dir="rtl">آمين</b><em>A M I N E</em><span></span></button>
 <button id="inst" hidden></button>
 <section class="panel" id="hello" hidden><div id="hb"></div><button class="go" id="hgo" style="margin-top:14px"></button><p class="demo" id="dots"></p></section>
 <section class="panel" id="menu" hidden><div class="top" style="padding-top:10px"><button id="mback"></button><h2 id="mh"></h2></div><div id="mb"></div></section>
@@ -137,7 +148,7 @@ label{display:block;font-size:14px;color:var(--soft)}label input{width:100%;marg
 .go,#amine,#hello .txt li::before{background:linear-gradient(110deg,#4fe0ff,#7d8cff 50%,#c07bff)}.go{color:#0c0828;box-shadow:0 0 24px -4px #7d6bff}
 #amine{box-shadow:0 0 34px -4px #8a6bff}#amine:disabled{box-shadow:0 0 70px 4px #8a6bff}
 .hd,.ln,.act .rd,#r2 button,#hello .txt li,.tabs [aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(150,130,255,.38)}
-h1 span,#enter b{color:#a9a0ff}
+h1 span{color:#a9a0ff}
 #hb>h2,#hb>.lead{text-align:center}
 #hello .txt{list-style:none;padding:0;counter-reset:e}#hello .txt li{counter-increment:e;display:flex;gap:12px;align-items:center;background:var(--field);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:15px;line-height:1.35}
 #hello .txt li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:99px;background:var(--c);color:#0c0828;font-weight:600;display:grid;place-items:center}
@@ -153,7 +164,7 @@ header .hd::before{content:none}#mute::after,#burger::after,#bell::after{content
 .act .rd{flex:1;width:auto;min-height:56px}.act .rd::after{font-size:13px;color:var(--ink)}
 #r2 button{min-height:44px;font-size:14px}
 /* la doua d'abord ; partager et soutenir en petit, sur la même ligne que passer */
-#read{display:flex;flex-direction:column}#read>*{flex:none}#read .act,#read #r2{display:contents}
+#read:not([hidden]){display:flex}#read>*{flex:none}#read .act,#read #r2{display:contents}
 #read{flex-flow:row wrap;column-gap:8px;row-gap:8px;align-content:flex-start}#read>#fold,#read>.tabs,#read>#card{flex:0 0 100%}
 #read #amine{order:1;flex:0 0 100%;min-height:64px;border-radius:99px}
 #read #typed:not([hidden]){order:2;flex:0 0 100%}
@@ -571,17 +582,24 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.8,Math.min(3,z
 function sunset(){const s=sunPos();U.sun.value.copy(s);star.position.copy(s).multiplyScalar(40);halo.position.copy(star.position);let best=null,m=9;for(const c of CITY){const v=ll(c[2],c[3]),alt=Math.asin(v.dot(s)),east=new V(v.z,0,-v.x);if(s.dot(east)<0&&Math.abs(alt+.0145)<m){m=Math.abs(alt+.0145);best=c}}
  $('set').textContent=best?`${T.sunset} ${country(best)}`:''}
 let lt=performance.now(),slow=0,ratio=Math.min(devicePixelRatio,2.5);
-function draw(now){const raw=now-lt,dt=Math.min(raw,60);lt=now;if(raw<250&&ratio>1.1){slow=raw>30?slow+1:Math.max(0,slow-1);if(slow>90){slow=0;ratio=Math.max(1,ratio*.8);R.setPixelRatio(ratio)}}const z=dist===1?1:1-Math.exp(-dt*.007);dist+=(G.d-dist)*z;gx+=(G.x-gx)*z;gy+=(G.y-gy)*z;cam.setViewOffset(G.w,G.h,gx,gy,G.w,G.h);if(tx!==null){const k=1-Math.exp(-dt*.0075);rx+=(tx-rx)*k;ry+=(tyy-ry)*k}
+function draw(now){const raw=now-lt,dt=Math.min(raw,60);lt=now;if(raw<250&&ratio>1.1){slow=raw>30?slow+1:Math.max(0,slow-1);if(slow>90){slow=0;ratio=Math.max(1,ratio*.8);R.setPixelRatio(ratio)}}const z=dist===1?1:1-Math.exp(-dt*(now<intro?.0016:.007));dist+=(G.d-dist)*z;gx+=(G.x-gx)*z;gy+=(G.y-gy)*z;cam.setViewOffset(G.w,G.h,gx,gy,G.w,G.h);if(tx!==null){const k=1-Math.exp(-dt*.0075);rx+=(tx-rx)*k;ry+=(tyy-ry)*k}
  if(now>idle){tx=tyy=null;if(!S.calm)ry+=dt*.00007}
- earth.rotation.set(rx,ry,0);cam.position.set(0,0,1+(dist-1)/zoom);earth.updateMatrixWorld();U.eye.value.copy(cam.position).applyMatrix4(earth.matrixWorld.clone().invert());
+ earth.rotation.set(rx,ry-3*Math.pow(Math.max(0,(intro-now)/3200),3),0);cam.position.set(0,0,1+(dist-1)/zoom);earth.updateMatrixWorld();U.eye.value.copy(cam.position).applyMatrix4(earth.matrixWorld.clone().invert());
  U.t.value=now/1000;flash*=Math.exp(-dt*.0011);U.fl.value=flash;
  for(let i=fx.length;i--;){const f=fx[i],q=(now-f.s)/f.life;if(q>=1){earth.remove(f.o);if(!f.o.isSprite)f.o.geometry.dispose();f.o.material.dispose();fx.splice(i,1)}else f.fn(Math.max(q,0))}
  R.render(scene,cam)}
 function loop(n){draw(n);requestAnimationFrame(loop)}
 // Son dès l'ouverture : direct si le navigateur l'autorise (appli installée), sinon un écran d'entrée à toucher
 const ENTER={fr:'Touche pour entrer',en:'Tap to enter',ar:'المس للدخول',es:'Toca para entrar',tr:'Girmek için dokun',id:'Sentuh untuk masuk',ur:'داخل ہونے کے لیے چھوئیں',de:'Tippe zum Eintreten'};
-function opening(){if(!S.bg)return;try{audio()}catch(e){return}if(AC.state==='running')return;const g=v=>{document.body.classList.toggle('ent',v);$('enter').hidden=!v;size()};
- $('enter').lastChild.textContent=ENTER[S.lang];g(true);AC.addEventListener('statechange',()=>AC.state==='running'&&g(false));$('enter').onclick=()=>{try{audio()}catch(e){}g(false)}}
+let intro=0;
+function opening(){const el=$('enter');let on=true,auto;
+ const spark=()=>{const c=CITY[Math.random()*CITY.length|0],col=['#4fe0ff','#c07bff','#ffd27a'][Math.random()*3|0];if(R&&U.day.value&&!S.calm){ring(c,col,.45);beam(c,col,.6)}};
+ const sparks=setInterval(spark,420);
+ const done=()=>{if(!on)return;on=false;clearTimeout(auto);clearInterval(sparks);try{audio()}catch(e){}
+  flash=.9;flashCol.set('#8f9bff');for(let i=0;i<6;i++)spark();el.classList.add('bye');document.body.classList.remove('ent');document.body.classList.add('rise');size();
+  setTimeout(()=>{el.hidden=true;document.body.classList.remove('rise');place_tip()},800)};
+ el.lastChild.textContent=ENTER[S.lang];document.body.classList.add('ent');el.hidden=false;size();el.onclick=done;
+ let ok=!S.bg;if(!ok)try{audio();ok=AC.state==='running'}catch(e){ok=true}if(ok)auto=setTimeout(done,4800)}
 // Visite guidée : [partager, soutien, menu, passer, suivant, compris, puis 4 bulles]
 const TOUR={fr:'Partager|Soutenir|Menu|Passer|Suivant|Compris|Lis la doua, puis touche ici pour dire amine.|Choisis pour qui : tous, un vivant, un défunt ou un proche perdu de vue.|Toi aussi, demande une doua : le monde entier dira amine.|Ton profil, les réglages et l’aide sont ici.',
 en:'Share|Support|Menu|Skip|Next|Got it|Read the dua, then tap here to say ameen.|Choose for whom: everyone, the living, the deceased or someone you lost touch with.|Ask for a dua too: the whole world will say ameen.|Your profile, settings and help are here.',
@@ -611,7 +629,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 function start(){let o={};try{o=JSON.parse(localStorage.getItem('amine2'))||{}}catch(e){}S={...structuredClone(NEW),...o};if(!S.key){S.key=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');save()}if(S.city)HOME=C(S.city)||HOME;prefs();$('name').value=S.name;setLang(L[S.lang]?S.lang:guess());if(!S.seen)hello(0);else enter().catch(()=>{}).finally(arrive);opening();const quiet=f=>()=>f().catch(()=>{});quiet(pulse)();setInterval(quiet(pulse),5000);setInterval(quiet(check),15000);addEventListener('online',quiet(flush));
  addEventListener('resize',size);const vv=self.visualViewport;if(vv){const kb=()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}document.fonts?.ready.then(size);setInterval(sunset,30000);fly(HOME);
  if(!R)return;const tl=new THREE.TextureLoader,an=R.capabilities.getMaxAnisotropy();
- Promise.all(['day','night','maps','sky'].map(k=>new Promise((ok,no)=>tl.load(k+'.webp',t=>{t.anisotropy=Math.min(an,8);t.wrapS=THREE.RepeatWrapping;U[k].value=t;ok()},undefined,no)))).then(()=>{$('load').hidden=true;lt=performance.now();if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur};self.T0||requestAnimationFrame(loop);
+ Promise.all(['day','night','maps','sky'].map(k=>new Promise((ok,no)=>tl.load(k+'.webp',t=>{t.anisotropy=Math.min(an,8);t.wrapS=THREE.RepeatWrapping;U[k].value=t;ok()},undefined,no)))).then(()=>{$('load').hidden=true;lt=performance.now();if(!still){intro=lt+3200;dist=16;gx=G.x;gy=G.y}if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur};self.T0||requestAnimationFrame(loop);
   if(!navigator.connection?.saveData&&innerWidth*ratio>700)for(const k of ['day','night'])tl.load(k+'4.webp',t=>{t.anisotropy=Math.min(an,8);t.wrapS=THREE.RepeatWrapping;const o=U[k].value;U[k].value=t;o.dispose()})},()=>{$('load').textContent='↻'})}
 start();
 }</script></body></html>
