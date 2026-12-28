@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 
 <title>Amine</title>
-<meta name="description" content="Demande une doua, des musulmans du monde entier disent amine. Vois chaque amine s’allumer sur la Terre."><meta name="theme-color" content="#04080a">
+<meta name="description" content="Demande une doua, des musulmans du monde entier disent amine. Vois chaque amine s’allumer sur la Terre."><meta name="theme-color" content="#05041a">
 <meta property="og:title" content="Amine · آمين"><meta property="og:description" content="Demande une doua, des musulmans du monde entier disent amine. Vois chaque amine s’allumer sur la Terre."><meta property="og:image" content="https://mouns00.github.io/amine/partage.jpg"><meta property="og:url" content="https://mouns00.github.io/amine"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple.png">
 <link rel="preconnect" href="https://tnjhdvdmrxrteyzkkpbk.supabase.co" crossorigin><link rel="preload" href="day.webp" as="image">
@@ -12,7 +12,7 @@
 @font-face{font-family:"Readex Pro";src:url(f/readex-latin.woff2);font-weight:160 700;font-display:swap}
 @font-face{font-family:"Readex Pro";src:url(f/readex-latin-ext.woff2);font-weight:160 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
 @font-face{font-family:"Readex Pro";src:url(f/readex-arabic.woff2);font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-:root{color-scheme:only dark;--bg:#04080a;--panel:rgba(9,22,21,.78);--field:rgba(140,190,180,.13);--ink:#f5f1e6;--soft:#b3c0bb;--c:#ffd27a}
+:root{color-scheme:only dark;--bg:#05041a;--panel:rgba(17,12,48,.74);--field:rgba(132,120,255,.17);--ink:#eef0ff;--soft:#b4b6e6;--c:#8f9bff}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}button,input,select,textarea{-webkit-appearance:none;appearance:none}input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Readex Pro",system-ui,sans-serif;overflow:hidden}
@@ -31,10 +31,10 @@ h1{font-size:25px;font-weight:600;margin:0;margin-inline-end:auto;line-height:1.
 h1{display:flex;align-items:center;gap:8px}h1 span{margin:0!important;font-family:Amiri,serif;font-weight:400;margin-inline-start:6px;color:var(--c)}
 #sun{position:fixed;top:calc(66px + env(safe-area-inset-top));inset-inline:16px;margin:0;color:var(--soft);font-size:13px;pointer-events:none}
 #load{position:fixed;top:26%;inset-inline:0;text-align:center;color:var(--soft)}
-option{background:#0b1716}
+option{background:#120d33}
 .hd{width:44px;padding:0;display:grid;place-items:center;position:relative}.hd.new::after{content:'';position:absolute;top:8px;inset-inline-end:8px;width:11px;height:11px;border-radius:9px;background:#ff6b5e}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
-#toast{position:fixed;top:calc(84px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);background:var(--ink);color:#10201d;padding:9px 18px;border-radius:99px;font-size:15px;font-weight:500;opacity:0;transition:.4s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+#toast{position:fixed;top:calc(84px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);background:var(--ink);color:#0c0828;padding:9px 18px;border-radius:99px;font-size:15px;font-weight:500;opacity:0;transition:.4s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.tap{pointer-events:auto;cursor:pointer;text-decoration:underline}
 </style>
 <canvas id="globe" aria-label="Globe"></canvas>
@@ -51,7 +51,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .tr{margin:0 auto;text-align:center;color:var(--soft);font-size:15px;max-width:52ch}
 .src{margin:0 0 8px;text-align:center;font-size:13px;color:var(--soft)}
 .row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
-.go{background:var(--c);color:#14201c;font-weight:600;font-size:19px;min-height:54px;width:100%}
+.go{background:var(--c);color:#0c0828;font-weight:600;font-size:19px;min-height:54px;width:100%}
 .go:active{transform:scale(.97)}
 #amine{border-radius:99px;font-size:21px;min-height:60px;box-shadow:0 0 34px -6px var(--c);transition:box-shadow .4s,transform .15s,opacity .3s}
 #amine:disabled{opacity:.75;box-shadow:0 0 70px 4px var(--c)}
@@ -68,14 +68,14 @@ textarea{font:inherit;color:inherit;width:100%;border:0;border-radius:16px;backg
 #flag{background:none;color:var(--soft);min-height:32px;min-width:44px;padding:0 6px;vertical-align:middle}#flag svg{width:17px;height:17px;margin:auto}
 #hello{padding-top:18px}#hello h2{font-size:25px}.lead{margin:0 0 8px;font-size:17px}.hd2{display:flex;gap:12px;align-items:start}.hd2 p{margin:0;flex:1;line-height:1.45}.hd2 small{color:var(--soft);display:block;margin-top:2px;font-size:13px}.hd2 b{flex:none;min-width:40px;color:var(--c);font-size:15px;text-align:center}.hd2.off{opacity:.55}#hello .ln{background:none;padding:6px 0;margin:0;min-height:0}#hello .ln:has(input,select){background:var(--field);padding:8px 14px;margin-top:8px}.gar{display:block;width:100%;height:auto;border-radius:18px;margin-top:8px;fill:none;stroke:none}
 #menu{min-height:min(62dvh,520px)}.ln{display:flex;width:100%;align-items:center;gap:12px;min-height:50px;margin-top:6px;text-align:start;padding:8px 14px;border-radius:16px;background:var(--field)}.ln>span{flex:1}.ln svg{color:var(--c);flex:none}
-.sw{flex:none;width:46px;height:27px;border-radius:99px;background:rgba(255,255,255,.16);position:relative}.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:99px;background:var(--ink);transition:.2s}[aria-checked=true] .sw{background:var(--c)}[aria-checked=true] .sw::after{inset-inline-start:22px;background:#14201c}
+.sw{flex:none;width:46px;height:27px;border-radius:99px;background:rgba(255,255,255,.16);position:relative}.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:99px;background:var(--ink);transition:.2s}[aria-checked=true] .sw{background:var(--c)}[aria-checked=true] .sw::after{inset-inline-start:22px;background:#0c0828}
 .txt{color:var(--ink);margin:0;padding:0 0 0 20px;padding-inline:20px 0}.txt li{margin:9px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two div{background:var(--field);border-radius:18px;padding:12px;text-align:center;color:var(--soft);font-size:14px;line-height:1.3}.two b{display:block;font-size:34px;line-height:1.1;color:var(--c);font-variant-numeric:tabular-nums}
-h3{font-size:16px;margin:18px 0 0;font-weight:500}.rk{font-variant-numeric:tabular-nums}.rk i{font-style:normal;width:26px;color:var(--soft)}.rk.me{background:var(--c);color:#14201c}.rk.me i{color:inherit}
-#mb .row [aria-pressed=true]{background:var(--c);color:#14201c}.ok{display:flex;gap:12px;align-items:start;margin-top:12px;font-size:15px;color:var(--ink);line-height:1.4}.ok.ask{animation:ask .5s 2}@keyframes ask{50%{color:var(--c);transform:translateX(6px)}}.ok input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:var(--c)}.hot{background:var(--c)!important;color:#14201c!important;font-weight:600}
+h3{font-size:16px;margin:18px 0 0;font-weight:500}.rk{font-variant-numeric:tabular-nums}.rk i{font-style:normal;width:26px;color:var(--soft)}.rk.me{background:var(--c);color:#0c0828}.rk.me i{color:inherit}
+#mb .row [aria-pressed=true]{background:var(--c);color:#0c0828}.ok{display:flex;gap:12px;align-items:start;margin-top:12px;font-size:15px;color:var(--ink);line-height:1.4}.ok.ask{animation:ask .5s 2}@keyframes ask{50%{color:var(--c);transform:translateX(6px)}}.ok input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:var(--c)}.hot{background:var(--c)!important;color:#0c0828!important;font-weight:600}
 .top .x,#mback{flex:none;order:-1;width:auto;padding:0 16px 0 12px;border-radius:99px;font-size:16px;font-weight:500;color:var(--c)}
-.top{position:sticky;top:-6px;z-index:2;background:#0a1716;margin:0 -16px;padding:14px 16px 8px!important;align-items:center}.top h2{margin:0}
-.stick{position:sticky;bottom:-14px;margin:10px -16px -14px;padding:8px 16px 14px;background:linear-gradient(transparent,#0a1716 30%)}
+.top{position:sticky;top:-6px;z-index:2;background:#120d33;margin:0 -16px;padding:14px 16px 8px!important;align-items:center}.top h2{margin:0}
+.stick{position:sticky;bottom:-14px;margin:10px -16px -14px;padding:8px 16px 14px;background:linear-gradient(transparent,#120d33 30%)}
 #themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#themes button{flex:none}
 #ask{color:var(--c);font-weight:500}
 #sun span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sun br{display:none}
@@ -92,7 +92,7 @@ h2{font-size:21px;margin:0 0 10px;font-weight:600;line-height:1.2}
 .pick button{text-align:start;padding:8px 14px;line-height:1.4;font-size:15px}
 .pick .ar{font-size:21px;text-align:start;display:block;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.pick [aria-pressed=true],.chips [aria-pressed=true]{background:var(--c);color:#14201c}
+.pick [aria-pressed=true],.chips [aria-pressed=true]{background:var(--c);color:#0c0828}
 label{display:block;font-size:14px;color:var(--soft)}label input{width:100%;margin-top:4px;color:var(--ink)}
 .n{font-size:clamp(56px,17vw,84px);font-weight:600;line-height:1;text-align:center;margin:6px 0 0;color:var(--c);font-variant-numeric:tabular-nums}
 #feed{min-height:24px;text-align:center;margin:8px 0;color:var(--soft);font-size:15px}
@@ -127,11 +127,48 @@ label{display:block;font-size:14px;color:var(--soft)}label input{width:100%;marg
  <p class="ar" id="mar" lang="ar" dir="rtl"></p>
  <p class="n" id="n">0</p><p class="tr" id="nt"></p><p id="feed"></p><div id="inbox"></div><button class="go" id="spread"></button><p class="demo" id="priv"></p>
 </section>
+<style>
+/* Première utilisation : noms sous les icônes, accueil en étapes, visite guidée */
+.act{gap:8px;align-items:stretch}.act .rd{width:68px;height:auto;min-height:60px;border-radius:22px;align-content:center;justify-items:center;gap:3px}
+.act .rd::after{content:attr(data-l);font-size:11px;line-height:1.1;color:var(--soft)}
+#burger{width:auto;display:flex;align-items:center;gap:6px;padding:0 12px}#burger::after{content:attr(data-l);font-size:13px}
+#amine{font-size:23px}
+.panel{border:1px solid rgba(150,130,255,.35);border-bottom:0;box-shadow:0 -8px 40px -8px rgba(110,90,255,.55)}
+.go,#amine,#hello .txt li::before{background:linear-gradient(110deg,#4fe0ff,#7d8cff 50%,#c07bff)}.go{color:#0c0828;box-shadow:0 0 24px -4px #7d6bff}
+#amine{box-shadow:0 0 34px -4px #8a6bff}#amine:disabled{box-shadow:0 0 70px 4px #8a6bff}
+.hd,.ln,.act .rd,#r2 button,#hello .txt li,.tabs [aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(150,130,255,.38)}
+h1 span,#enter b{color:#a9a0ff}
+#hb>h2,#hb>.lead{text-align:center}
+#hello .txt{list-style:none;padding:0;counter-reset:e}#hello .txt li{counter-increment:e;display:flex;gap:12px;align-items:center;background:var(--field);border-radius:16px;padding:10px 12px;margin:6px 0;font-size:15px;line-height:1.35}
+#hello .txt li::before{content:counter(e);flex:none;width:28px;height:28px;border-radius:99px;background:var(--c);color:#0c0828;font-weight:600;display:grid;place-items:center}
+@media(max-width:370px){h1 span{display:none}}
+#tour{position:fixed;inset:0;z-index:9}.ent #tour{display:none}
+#spot{position:fixed;border-radius:20px;border:2px solid var(--c);box-shadow:0 0 0 200vmax rgba(0,0,0,.72),0 0 24px var(--c);transition:all .3s}
+/* bulle « hologramme » : coins coupés, bord lumineux qui tourne */
+@property --a{syntax:'<angle>';inherits:false;initial-value:120deg}
+#tip{--cut:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);position:fixed;left:16px;right:16px;max-width:360px;margin:auto;padding:16px 18px;filter:drop-shadow(0 0 14px rgba(125,107,255,.85))}
+#tip::before,#tip::after{content:'';position:absolute;z-index:-1;clip-path:var(--cut)}
+#tip::before{inset:0;background:conic-gradient(from var(--a),#4fe0ff,#7d8cff,#c07bff,#2a1d6e,#4fe0ff);animation:spin 4s linear infinite}@keyframes spin{to{--a:480deg}}
+#tip::after{inset:2px;background:repeating-linear-gradient(0deg,rgba(125,140,255,.07) 0 1px,transparent 1px 4px),linear-gradient(160deg,#1c1458,#0a0726 70%)}
+#tip p{margin:4px 0 14px;font-size:17px;line-height:1.45;color:#eef0ff;text-shadow:0 0 12px rgba(125,140,255,.6)}#tip div{display:flex;align-items:center;gap:8px}
+#thead{display:block;font-size:12px;font-weight:600;letter-spacing:.3em;color:#4fe0ff;text-align:start}
+#tnum{flex:1;display:flex;justify-content:center;gap:5px}#tnum i{width:16px;height:4px;transform:skewX(-30deg);background:rgba(160,150,255,.3)}#tnum i.on{background:#4fe0ff;box-shadow:0 0 8px #4fe0ff}
+#tskip{background:none;color:var(--soft);padding:0 8px}
+#tnext{background:linear-gradient(110deg,#4fe0ff,#7d8cff 50%,#c07bff);color:#0c0828;font-weight:600;padding:0 24px;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+/* faisceau de projection, apparition de la carte, lumière en orbite */
+#beam{position:fixed;left:0;width:100%;pointer-events:none;background:linear-gradient(var(--dir),rgba(79,224,255,.7),rgba(192,123,255,.04));mix-blend-mode:screen;animation:flick 2.2s linear infinite}
+@keyframes flick{0%,100%,52%{opacity:.85}50%{opacity:.45}54%{opacity:1}}
+#tip.in{animation:holo .6s cubic-bezier(.2,.8,.2,1)}@keyframes holo{0%{opacity:0;transform:scaleY(.02) scaleX(.3);filter:brightness(4) drop-shadow(0 0 30px #4fe0ff)}45%{opacity:1;transform:scaleY(.04) scaleX(1.04)}70%{transform:scaleY(1.04) skewX(-3deg)}}
+#tip p::before{content:"آمين";position:absolute;inset-inline-end:14px;top:-4px;font:400 34px/1.2 Amiri,serif;color:rgba(140,150,255,.22);pointer-events:none;text-shadow:none}
+#spot::after{content:'';position:absolute;width:9px;height:9px;border-radius:9px;background:#fff;box-shadow:0 0 12px 4px #4fe0ff;offset-path:border-box;animation:orbit 2.4s linear infinite}@keyframes orbit{to{offset-distance:100%}}
+#spot{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{border-color:#4fe0ff}}
+</style>
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="ttext" hidden><div id="beam"></div><div id="spot"></div><div id="tip"><span id="thead" dir="ltr"></span><p id="ttext"></p><div><button id="tskip"></button><small id="tnum" dir="ltr"></small><button id="tnext"></button></div></div></div>
 <script src="three.js"></script>
 <script>{
 if(location.hostname.endsWith('.netlify.app')&&innerWidth<800)setTimeout(()=>[...document.body.children].some(e=>/netlify/i.test(e.id+' '+e.className+' '+(e.src||'')+' '+(e.shadowRoot?'shadow':''))||e.tagName.includes('-'))&&document.head.insertAdjacentHTML('beforeend','<style>body .panel{padding-bottom:62px}body .stick{bottom:-62px;margin-bottom:-62px;padding-bottom:62px}</style>'),2500); // place pour le badge Netlify
 const $=i=>document.getElementById(i),less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
-const DOOR=['#ffd27a','#eef3ff','#5fe6cb','#c3a6ff'];let W=[0,0,0];
+const DOOR=['#6ea8ff','#e3e6ff','#4fe0ff','#b78cff'];let W=[0,0,0];
 // door, arabe, phonétique, source, féminin éventuel
 const DUA=[
 [0,'اللَّهُمَّ رَبَّ النَّاسِ مُذْهِبَ الْبَاسِ، اشْفِ أَنْتَ الشَّافِي','Allahumma rabba n-nas, mudhhiba l-bas, ishfi anta sh-shafi','Al-Bukhari 5742'],
@@ -269,7 +306,7 @@ tr:"Uygulamayı paylaş|Amine’i keşfet: dua et, dünyanın her yerinden insan
 id:"Bagikan aplikasi|Kenali Amine: panjatkan doa, dan orang di seluruh dunia mengucapkan amin. Coba dan beri tahu pendapatmu!",
 ur:"ایپ شیئر کریں|Amine دیکھیں: دعا کریں اور دنیا بھر کے لوگ آمین کہیں۔ آزمائیں اور اپنی رائے بتائیں!",
 de:"App teilen|Entdecke Amine: Sprich eine Dua, und Menschen aus aller Welt sagen Amin. Probier sie aus und sag mir, was du denkst!"};
-function setLang(l){S.lang=l;const v=L[l][1].split('|');T=Object.fromEntries(K.map((k,i)=>[k,v[i]]));T.d=L[l][2].concat(D2[l]);[T.appsh,T.appmsg]=LAPP[l].split('|');const v2=L2[l].split('|');K2.forEach((k,i)=>T[k]=v2[i]);L4[l].split('|').forEach((x,i)=>T[K4[i]]=x);L5[l].split('|').forEach((x,i)=>T[K5[i]]=x);L6[l].split('|').forEach((x,i)=>T[K6[i]]=x);L7[l].split('|').forEach((x,i)=>T[K7[i]]=x);L8[l].split('|').forEach((x,i)=>T[K8[i]]=x);T.nh2=N2[l];[T.blk,T.blkok,T.unblk,T.unblkok]=BL[l].split('|');T.newd={fr:'nouvelle doua',en:'new dua',ar:'دعاء جديد',es:'nueva dua',tr:'yeni dua',id:'doa baru',ur:'نئی دعا',de:'neue Dua'}[l];[T.again,T.left,T.over,T.redo]=RL[l].split('|');$('mback').setAttribute('aria-label',T.back);const nodemo=x=>x.replace(/[^.۔]*(Demo|Démo|تجريبي|ڈیمو)[^.۔]*[.۔]\s*$/,'').trim();T.rnote=nodemo(T.rnote);T.priv=nodemo(T.priv);T.ptext+=';;Contact : Mounir Ouali, <a href="mailto:mounir.ouali.1987@gmail.com" style="color:var(--c);overflow-wrap:anywhere">mounir.ouali.1987@gmail.com</a>';$('inst').textContent=T.install;T.ttext=T.ttext.split(';;').slice(0,-1).join(';;');for(const [i,k] of [['send','share'],['msg','support'],['next','next'],['mute','sound'],['fold','mine'],['flag','rep'],['bell','notif'],['burger','menu']])$(i).setAttribute('aria-label',i==='fold'?'▾':T[k]);$('send').innerHTML=IC.share;$('flag').innerHTML=IC.flag;$('bell').innerHTML=IC.bell;$('burger').innerHTML=IC.menu;$('mback').textContent=document.documentElement.dir==='rtl'?'› '+T.back:'‹ '+T.back;document.querySelectorAll('.x').forEach(b=>b.textContent=$('mback').textContent);$('msg').innerHTML=IC.msg;$('next').innerHTML=IC.next;mute();
+function setLang(l){S.lang=l;labels();const v=L[l][1].split('|');T=Object.fromEntries(K.map((k,i)=>[k,v[i]]));T.d=L[l][2].concat(D2[l]);[T.appsh,T.appmsg]=LAPP[l].split('|');const v2=L2[l].split('|');K2.forEach((k,i)=>T[k]=v2[i]);L4[l].split('|').forEach((x,i)=>T[K4[i]]=x);L5[l].split('|').forEach((x,i)=>T[K5[i]]=x);L6[l].split('|').forEach((x,i)=>T[K6[i]]=x);L7[l].split('|').forEach((x,i)=>T[K7[i]]=x);L8[l].split('|').forEach((x,i)=>T[K8[i]]=x);T.nh2=N2[l];[T.blk,T.blkok,T.unblk,T.unblkok]=BL[l].split('|');T.newd={fr:'nouvelle doua',en:'new dua',ar:'دعاء جديد',es:'nueva dua',tr:'yeni dua',id:'doa baru',ur:'نئی دعا',de:'neue Dua'}[l];[T.again,T.left,T.over,T.redo]=RL[l].split('|');$('mback').setAttribute('aria-label',T.back);const nodemo=x=>x.replace(/[^.۔]*(Demo|Démo|تجريبي|ڈیمو)[^.۔]*[.۔]\s*$/,'').trim();T.rnote=nodemo(T.rnote);T.priv=nodemo(T.priv);T.ptext+=';;Contact : Mounir Ouali, <a href="mailto:mounir.ouali.1987@gmail.com" style="color:var(--c);overflow-wrap:anywhere">mounir.ouali.1987@gmail.com</a>';$('inst').textContent=T.install;T.ttext=T.ttext.split(';;').slice(0,-1).join(';;');for(const [i,k] of [['send','share'],['msg','support'],['next','next'],['mute','sound'],['fold','mine'],['flag','rep'],['bell','notif'],['burger','menu']])$(i).setAttribute('aria-label',i==='fold'?'▾':T[k]);$('send').innerHTML=IC.share;$('flag').innerHTML=IC.flag;$('bell').innerHTML=IC.bell;$('burger').innerHTML=IC.menu;$('mback').textContent=document.documentElement.dir==='rtl'?'› '+T.back:'‹ '+T.back;document.querySelectorAll('.x').forEach(b=>b.textContent=$('mback').textContent);$('msg').innerHTML=IC.msg;$('next').innerHTML=IC.next;mute();
  document.documentElement.lang=l;document.documentElement.dir=/ar|ur/.test(l)?'rtl':'ltr';$('mback').textContent=(/ar|ur/.test(l)?'› ':'‹ ')+T.back;document.querySelectorAll('.x').forEach(b=>b.textContent=$('mback').textContent);$('next').innerHTML=`<span>${T.skip}</span>`+IC.next;
  try{regions=new Intl.DisplayNames([l],{type:'region'})}catch(e){}
  for(const [i,k] of [['amine','amine'],['ask','ask'],['wt','choose'],['fw','forwho'],['nl','name'],['pub','publish'],['mt','mine'],['priv','priv']])$(i).textContent=T[k];
@@ -509,8 +546,30 @@ function loop(n){draw(n);requestAnimationFrame(loop)}
 const ENTER={fr:'Touche pour entrer',en:'Tap to enter',ar:'المس للدخول',es:'Toca para entrar',tr:'Girmek için dokun',id:'Sentuh untuk masuk',ur:'داخل ہونے کے لیے چھوئیں',de:'Tippe zum Eintreten'};
 function opening(){if(!S.bg)return;try{audio()}catch(e){return}if(AC.state==='running')return;const g=v=>{document.body.classList.toggle('ent',v);$('enter').hidden=!v;size()};
  $('enter').lastChild.textContent=ENTER[S.lang];g(true);AC.addEventListener('statechange',()=>AC.state==='running'&&g(false));$('enter').onclick=()=>{try{audio()}catch(e){}g(false)}}
+// Visite guidée : [partager, soutien, menu, passer, suivant, compris, puis 4 bulles]
+const TOUR={fr:'Partager|Soutenir|Menu|Passer|Suivant|Compris|Lis la doua, puis touche ici pour dire amine.|Choisis pour qui : tous, un vivant, un défunt ou un proche perdu de vue.|Toi aussi, demande une doua : le monde entier dira amine.|Ton profil, les réglages et l’aide sont ici.',
+en:'Share|Support|Menu|Skip|Next|Got it|Read the dua, then tap here to say ameen.|Choose for whom: everyone, the living, the deceased or someone you lost touch with.|Ask for a dua too: the whole world will say ameen.|Your profile, settings and help are here.',
+ar:'شارك|ساند|القائمة|تخطٍّ|التالي|فهمت|اقرأ الدعاء ثم المس هنا لتقول آمين.|اختر لمن: للجميع، لحيّ، لمتوفّى أو لقريب انقطعت أخباره.|اطلب أنت أيضاً دعاء، وسيقول العالم كله آمين.|ملفك والإعدادات والمساعدة هنا.',
+es:'Compartir|Apoyar|Menú|Omitir|Siguiente|Entendido|Lee la dua y toca aquí para decir amín.|Elige para quién: todos, un vivo, un difunto o un contacto perdido.|Pide tú también una dua: el mundo entero dirá amín.|Aquí están tu perfil, los ajustes y la ayuda.',
+tr:'Paylaş|Destek|Menü|Geç|İleri|Tamam|Duayı oku, sonra âmin demek için buraya dokun.|Kimin için olduğunu seç: herkes, yaşayan, vefat eden veya haber alınamayan.|Sen de dua iste: bütün dünya âmin desin.|Profilin, ayarlar ve yardım burada.',
+id:'Bagikan|Dukung|Menu|Lewati|Lanjut|Paham|Baca doanya, lalu sentuh di sini untuk mengucap aamiin.|Pilih untuk siapa: semua, yang hidup, almarhum, atau yang hilang kontak.|Kamu juga bisa minta doa: seluruh dunia akan mengucap aamiin.|Profil, pengaturan, dan bantuan ada di sini.',
+ur:'شیئر|حوصلہ|مینو|چھوڑیں|اگلا|سمجھ گیا|دعا پڑھیں، پھر آمین کہنے کے لیے یہاں چھوئیں۔|چنیں کس کے لیے: سب، زندہ، مرحوم یا بچھڑا ہوا عزیز۔|آپ بھی دعا کی درخواست کریں، پوری دنیا آمین کہے گی۔|آپ کی پروفائل، ترتیبات اور مدد یہاں ہیں۔',
+de:'Teilen|Beistand|Menü|Überspringen|Weiter|Verstanden|Lies die Dua und tippe hier, um Amin zu sagen.|Wähle für wen: alle, Lebende, Verstorbene oder aus den Augen Verlorene.|Bitte auch du um eine Dua: Die ganze Welt sagt Amin.|Profil, Einstellungen und Hilfe findest du hier.'};
+const TT=['amine','tabs','ask','burger'];let tn=0;
+const tw=()=>(TOUR[S.lang]||TOUR.en).split('|');
+function labels(){const w=tw();['send','msg','burger'].forEach((i,n)=>$(i).dataset.l=w[n])}
+function place_tip(){if($('tour').hidden)return;const r=$(TT[tn]).getBoundingClientRect(),p=$('spot').style,t=$('tip').style;
+ p.left=r.left-5+'px';p.top=r.top-5+'px';p.width=r.width+10+'px';p.height=r.height+10+'px';
+ const up=r.top>innerHeight/2;const G=64;t.top=up?'auto':r.bottom+G+'px';t.bottom=up?innerHeight-r.top+G+'px':'auto';
+ const e=$('tip'),x=e.offsetLeft+24,y=e.offsetLeft+e.offsetWidth-24,l=r.left+6,m=r.right-6,b=$('beam').style;
+ b.top=(up?r.top-G-2:r.bottom)+'px';b.height=G+2+'px';b.setProperty('--dir',up?'to top':'to bottom');
+ b.clipPath=up?`polygon(${x}px 0,${y}px 0,${m}px 100%,${l}px 100%)`:`polygon(${l}px 0,${m}px 0,${y}px 100%,${x}px 100%)`}
+function tourStep(n){tn=n;const w=tw();$('tour').hidden=false;$('ttext').textContent=w[6+n];$('tskip').textContent=w[3];$('tnext').textContent=w[n<3?4:5];$('thead').textContent='✦ 0'+(n+1);$('tnum').innerHTML=[0,1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');place_tip();const e=$('tip');e.classList.remove('in');void e.offsetWidth;e.classList.add('in');$('tnext').focus()}
+const tourEnd=()=>{$('tour').hidden=true;S.tour=1;save()};
+$('tskip').onclick=tourEnd;$('tnext').onclick=()=>tn<3?tourStep(tn+1):tourEnd();
+addEventListener('resize',place_tip);addEventListener('keydown',e=>e.key==='Escape'&&!$('tour').hidden&&tourEnd());
 // première doua : celle du lien partagé, sinon la file
-async function arrive(){const q=new URLSearchParams(location.search).get('d');flush().catch(()=>{});if(q&&/^\d+$/.test(q)){history.replaceState(null,'',location.pathname);try{const x=await rpc('one_dua',{p_id:+q});if(x&&!x.said){S.door=x.door;tabs();form();await loadQ(S.door);Q[S.door]=[item(x),...Q[S.door].filter(p=>p.id!==x.id)]}}catch(e){}}else{const m=await check().catch(()=>null);const k=[0,1,2].find(i=>m?.wait?.[i]>0);S.door=k??3;tabs();form();save()}await go();check().catch(()=>{});if((S.n1||S.n2)&&self.Notification?.permission==='granted')pushSync().catch(()=>{});else if(!S.tip)setTimeout(()=>{if($('read').hidden||S.tip)return;S.tip=1;save();menu('ntip')},6000)}
+async function arrive(){const q=new URLSearchParams(location.search).get('d');flush().catch(()=>{});if(q&&/^\d+$/.test(q)){history.replaceState(null,'',location.pathname);try{const x=await rpc('one_dua',{p_id:+q});if(x&&!x.said){S.door=x.door;tabs();form();await loadQ(S.door);Q[S.door]=[item(x),...Q[S.door].filter(p=>p.id!==x.id)]}}catch(e){}}else{const m=await check().catch(()=>null);const k=[0,1,2].find(i=>m?.wait?.[i]>0);S.door=k??3;tabs();form();save()}await go();if(!S.tour&&!$('read').hidden){$('read').classList.remove('min');size();setTimeout(()=>$('read').hidden||tourStep(0),500)}check().catch(()=>{});if((S.n1||S.n2)&&self.Notification?.permission==='granted')pushSync().catch(()=>{});else if(!S.tip)setTimeout(()=>{if($('read').hidden||S.tip||!S.tour)return;S.tip=1;save();menu('ntip')},6000)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function start(){let o={};try{o=JSON.parse(localStorage.getItem('amine2'))||{}}catch(e){}S={...structuredClone(NEW),...o};if(!S.key){S.key=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');save()}if(S.city)HOME=C(S.city)||HOME;prefs();$('name').value=S.name;setLang(L[S.lang]?S.lang:guess());if(!S.seen)hello(0);else enter().catch(()=>{}).finally(arrive);opening();const quiet=f=>()=>f().catch(()=>{});quiet(pulse)();setInterval(quiet(pulse),5000);setInterval(quiet(check),15000);addEventListener('online',quiet(flush));
  addEventListener('resize',size);const vv=self.visualViewport;if(vv){const kb=()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}document.fonts?.ready.then(size);setInterval(sunset,30000);fly(HOME);
