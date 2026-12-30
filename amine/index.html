@@ -233,6 +233,9 @@ button{transition:transform .15s,box-shadow .3s}button:active{transform:scale(.9
 .ent #sun{display:none!important}
 @keyframes slam{from{opacity:0;scale:1.08}to{opacity:1;scale:1}}
 @keyframes bang{from{opacity:.95;scale:.2}to{opacity:0;scale:2}}
+/* iPhone : pas de zoom sur les champs, panneau compact pour voir la planète */
+input,select,textarea,label input{font-size:16px!important}
+@media(max-height:780px) and (max-width:799px){#read{row-gap:5px;padding-top:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}#read #fold{min-height:14px}#read .tabs button{min-height:34px}#read .tabs button::before{display:none}#read .src{display:none}#read .who{font-size:13px;margin:0}#read .ar{font-size:20px;line-height:1.55}#read .tr{font-size:13px;line-height:1.3;margin:0}#read #amine{min-height:46px;font-size:22px}#read #ask{min-height:40px;font-size:20px}#read .act .rd,#read #next{min-height:34px;font-size:13px}#flag{min-height:20px}}
 @keyframes invite{50%{transform:scale(1.025);box-shadow:0 0 46px 4px #2fd5ff}}
 #tabs [data-i="3"]{color:#ffd977;box-shadow:inset 0 0 0 2px #ffd977,0 0 18px -4px #ffd977}
 </style>
