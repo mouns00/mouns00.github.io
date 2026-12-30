@@ -215,6 +215,7 @@ button{transition:transform .15s,box-shadow .3s}button:active{transform:scale(.9
 #read #amine{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 9 9'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%2300b894'/%3E%3Cstop offset='.5' stop-color='%230a8fe8'/%3E%3Cstop offset='1' stop-color='%237b4dff'/%3E%3C/linearGradient%3E%3Crect width='9' height='9' fill='url(%23g)'/%3E%3C/svg%3E");box-shadow:0 0 30px -2px #2fd5ff;animation:invite 2.4s ease-in-out infinite}
 #read #ask{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 9 9'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ff8a00'/%3E%3Cstop offset='.5' stop-color='%23f5487f'/%3E%3Cstop offset='1' stop-color='%23a23cf0'/%3E%3C/linearGradient%3E%3Crect width='9' height='9' fill='url(%23g)'/%3E%3C/svg%3E");box-shadow:0 0 26px -4px #ff5c8a}
 #write #pub{color:#fff;border:2px solid rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.55);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 9 9'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%2300b894'/%3E%3Cstop offset='.5' stop-color='%230a8fe8'/%3E%3Cstop offset='1' stop-color='%237b4dff'/%3E%3C/linearGradient%3E%3Crect width='9' height='9' fill='url(%23g)'/%3E%3C/svg%3E") center/100% 100%;box-shadow:0 0 30px -2px #2fd5ff}
+#toast{top:calc(150px + env(safe-area-inset-top))}
 #sun #demo{display:table;position:relative;overflow:visible;color:#ffd977;font-size:17px;font-weight:600;text-shadow:0 0 10px rgba(255,190,60,.5);transform-origin:left}
 #demo::after{content:attr(data-plus);position:absolute;right:0;top:22px;color:#5dffc0;font-size:22px;font-weight:700;opacity:0}
 #demo.up{animation:bump 2s}#demo.up::after{animation:plus 2s}
@@ -409,7 +410,7 @@ addEventListener('keydown',e=>e.key==='Escape'&&$('hello').hidden&&$('read').hid
 let tt;function toast(m,fn){const t=$('toast');t.textContent=m;t.onclick=fn?()=>{t.classList.remove('on','tap');fn()}:null;t.classList.toggle('tap',!!fn);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),Math.max(2800,m.length*75))}
 let busy=false;
 function next(done){const q=Q[S.door]||[];if(done)q.shift();else if(q.length)q.push(q.shift());$('card').classList.add('out');setTimeout(()=>{go().finally(()=>$('card').classList.remove('out'))},still?0:160)}
-let tap=0;function say(){if(!cur){if(S.door<3){S.door=3;tabs();form();save();go()}return}const p=cur,c=p.c,col=DOOR[S.door],me=++tap;cur=null;S.tot++;if(total){total++;world()}if(S.door===1)S.dead++;save();sound('go');if(!p.common)toast(T.sent+' '+country(c));
+let tap=0;function say(){if(!cur){if(S.door<3){S.door=3;tabs();form();save();go()}return}const p=cur,c=p.c,col=DOOR[S.door],me=++tap;cur=null;S.tot++;if(total){total++;world()}if(S.door===1)S.dead++;save();sound('go');
  rpc('say_amine',{p_id:p.id}).then(n=>{if(me===tap)S.tot=n;save();flush().catch(()=>{})},e=>{if(e.message==='limit')return toast(T.limit);S.pend.push(p.id);save()});
  // la doua suivante arrive tout de suite, pendant que la lumière vole
  Q[S.door]=(Q[S.door]||[]).filter(q=>q.id!==p.id);$('card').classList.add('out');setTimeout(()=>go(true).finally(()=>$('card').classList.remove('out')),still?0:130);
