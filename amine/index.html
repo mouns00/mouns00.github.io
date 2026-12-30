@@ -434,7 +434,7 @@ function show(p,quiet){cur=p;$('amine').disabled=!p;for(const i of ['flag','msg'
  $('amine').textContent=T.amine;$('amine').hidden=!p;if(!p){$('who').textContent='';$('ar').textContent='الحمد لله';$('tr').textContent=T.alld;$('src').textContent='';return size()}
  $('who').textContent=whoOf(p);$('ar').textContent=arab(p.d,p.w);$('tr').textContent=T.d[p.d]||phon(p.d,p.w);$('src').textContent=p.z&&!p.common?T.first:src(p.d);
  if(!quiet){fly(p.c);ring(p.c,DOOR[S.door],.5)}size()}
-function form(){const all=DUA.map((d,i)=>i).filter(i=>S.door===3||DUA[i][0]===S.door),ORD=[0,12,11,2,16,13,1,14,3,4,5,6,7,8,9,10,15],th=[...new Set(all.map(i=>TH[i]))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));if(!all.includes(S.d))S.d=all.find(i=>TH[i]===th[0]);
+function form(){const all=DUA.map((d,i)=>i).filter(i=>S.door===3?DUA.findIndex(d=>d[1]===DUA[i][1])===i:DUA[i][0]===S.door),ORD=[0,12,11,2,16,13,1,14,3,4,5,6,7,8,9,10,15],th=[...new Set(all.map(i=>TH[i]))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));if(!all.includes(S.d))S.d=all.find(i=>TH[i]===th[0]);
  const tn=TN[S.lang].split('|'),ds=all.filter(i=>TH[i]===TH[S.d]);$('themes').innerHTML=th.map(t=>`<button data-t="${t}" aria-pressed="${t===TH[S.d]}">${tn[t]}</button>`).join('');
  $('pick').innerHTML=ds.map(i=>`<button data-d="${i}" aria-pressed="${i===S.d}"><span class="ar" lang="ar" dir="rtl">${arab(i,S.w)}</span>${S.lang==='ar'?'':phon(i,S.w)+'<br>'+T.d[i]}<br><small>${src(i)}</small></button>`).join('');
  const ws=S.door?WHO.filter(w=>w!=='friend').concat('friend'):['me',...WHO.filter(w=>w!=='friend'),'friend'];if(!ws.includes(S.w))S.w='mother';
