@@ -205,6 +205,17 @@ button{transition:transform .15s,box-shadow .3s}button:active{transform:scale(.9
 .done{flex:1;align-self:center;text-align:center;color:#4fe0ff;font-weight:600}.mini{flex-wrap:wrap}.mini [data-a=done]{flex:1 0 100%;color:#4fe0ff;font-weight:600}#wa{justify-content:center}#wa span{flex:none}
 </style>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="ttext" hidden><div id="beam"></div><div id="spot"></div><div id="tip"><span id="thead" dir="ltr"></span><p id="ttext"></p><div><button id="tskip"></button><small id="tnum" dir="ltr"></small><button id="tnext"></button></div></div></div>
+<style>
+/* couleurs vives : fonds en image SVG, que le mode sombre forcé n'assombrit pas */
+#read .ar,#mar{background:none;color:#ffd977;-webkit-text-fill-color:#ffd977;filter:none;text-shadow:0 0 14px rgba(255,190,60,.45)}
+#read .tr{color:#e4f7ff;font-weight:500}
+#read .src{color:#8ff0ff;border-color:#4fe0ff}
+#read #amine,#read #ask{color:#fff;border:2px solid rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.55);background:center/100% 100%}
+#read #amine{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 9 9'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%2300b894'/%3E%3Cstop offset='.5' stop-color='%230a8fe8'/%3E%3Cstop offset='1' stop-color='%237b4dff'/%3E%3C/linearGradient%3E%3Crect width='9' height='9' fill='url(%23g)'/%3E%3C/svg%3E");box-shadow:0 0 30px -2px #2fd5ff;animation:invite 2.4s ease-in-out infinite}
+#read #ask{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 9 9'%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ff8a00'/%3E%3Cstop offset='.5' stop-color='%23f5487f'/%3E%3Cstop offset='1' stop-color='%23a23cf0'/%3E%3C/linearGradient%3E%3Crect width='9' height='9' fill='url(%23g)'/%3E%3C/svg%3E");box-shadow:0 0 26px -4px #ff5c8a}
+@keyframes invite{50%{transform:scale(1.025);box-shadow:0 0 46px 4px #2fd5ff}}
+#tabs [data-i="3"]{color:#ffd977;box-shadow:inset 0 0 0 2px #ffd977,0 0 18px -4px #ffd977}
+</style>
 <script src="three.js"></script>
 <script>{
 if(location.hostname.endsWith('.netlify.app')&&innerWidth<800)setTimeout(()=>[...document.body.children].some(e=>/netlify/i.test(e.id+' '+e.className+' '+(e.src||'')+' '+(e.shadowRoot?'shadow':''))||e.tagName.includes('-'))&&document.head.insertAdjacentHTML('beforeend','<style>body .panel{padding-bottom:62px}body .stick{bottom:-62px;margin-bottom:-62px;padding-bottom:62px}</style>'),2500); // place pour le badge Netlify
@@ -377,7 +388,7 @@ const item=x=>({id:x.id,d:x.d,w:x.w,name:x.name,c:place(x.c),z:x.z,common:x.w===
 async function go(quiet){const d=S.door;if(!Q[d]?.length){$('card').classList.add('wait');try{await loadQ(d)}catch(e){fail(e);if(d===S.door&&!cur)show(null);return}finally{$('card').classList.remove('wait')}if(d!==S.door)return}show(Q[d][0]||null,quiet)}
 const whoOf=p=>p.common?T.common:[p.name||T.anon,country(p.c)].join(' · ')+(p.w==='me'?'':' · '+(p.w==='all'?T.allw:(L3[S.lang]+'|'+(NW[S.lang]||NW.en)[1]).split('|')[WHO.indexOf(p.w)]));
 function show(p,quiet){cur=p;$('amine').disabled=!p;for(const i of ['flag','msg'])$(i).hidden=!p||p.common;$('send').hidden=!p;
- $('amine').textContent=T.amine;if(!p){if(S.door<3){$('amine').disabled=false;$('amine').textContent=T.goall}$('who').textContent='';$('ar').textContent='الحمد لله';$('tr').textContent=T.alld;$('src').textContent='';return size()}
+ $('amine').textContent=T.amine;$('amine').hidden=!p;if(!p){$('who').textContent='';$('ar').textContent='الحمد لله';$('tr').textContent=T.alld;$('src').textContent='';return size()}
  $('who').textContent=whoOf(p);$('ar').textContent=arab(p.d,p.w);$('tr').textContent=T.d[p.d]||phon(p.d,p.w);$('src').textContent=p.z&&!p.common?T.first:src(p.d);
  if(!quiet){fly(p.c);ring(p.c,DOOR[S.door],.5)}size()}
 function form(){const all=DUA.map((d,i)=>i).filter(i=>S.door===3||DUA[i][0]===S.door),th=[...new Set(all.map(i=>TH[i]))].sort((a,b)=>a-b);if(!all.includes(S.d))S.d=all.find(i=>TH[i]===th[0]);
@@ -647,7 +658,7 @@ const tourEnd=()=>{$('tour').hidden=true;S.tour=1;save()};
 $('tskip').onclick=tourEnd;$('tnext').onclick=()=>tn<3?tourStep(tn+1):tourEnd();
 addEventListener('resize',place_tip);addEventListener('keydown',e=>e.key==='Escape'&&!$('tour').hidden&&tourEnd());
 // première doua : celle du lien partagé, sinon la file
-async function arrive(){const q=new URLSearchParams(location.search).get('d');flush().catch(()=>{});if(q&&/^\d+$/.test(q)){history.replaceState(null,'',location.pathname);try{const x=await rpc('one_dua',{p_id:+q});if(x&&!x.said){S.door=x.door;tabs();form();await loadQ(S.door);Q[S.door]=[item(x),...Q[S.door].filter(p=>p.id!==x.id)]}}catch(e){}}else{const m=await check().catch(()=>null);const k=[0,1,2].find(i=>m?.wait?.[i]>0);S.door=k??3;tabs();form();save()}await go();if(!S.tour&&!$('read').hidden){$('read').classList.remove('min');size();setTimeout(()=>$('read').hidden||tourStep(0),500)}check().catch(()=>{});if((S.n1||S.n2)&&self.Notification?.permission==='granted')pushSync().catch(()=>{});else if(!S.tip)setTimeout(()=>{if($('read').hidden||S.tip||!S.tour)return;S.tip=1;save();menu('ntip')},6000)}
+async function arrive(){const q=new URLSearchParams(location.search).get('d');flush().catch(()=>{});if(q&&/^\d+$/.test(q)){history.replaceState(null,'',location.pathname);try{const x=await rpc('one_dua',{p_id:+q});if(x&&!x.said){S.door=x.door;tabs();form();await loadQ(S.door);Q[S.door]=[item(x),...Q[S.door].filter(p=>p.id!==x.id)]}}catch(e){}}else{await check().catch(()=>null);S.door=3;tabs();form();save()}await go();if(!S.tour&&!$('read').hidden){$('read').classList.remove('min');size();setTimeout(()=>$('read').hidden||tourStep(0),500)}check().catch(()=>{});if((S.n1||S.n2)&&self.Notification?.permission==='granted')pushSync().catch(()=>{});else if(!S.tip)setTimeout(()=>{if($('read').hidden||S.tip||!S.tour)return;S.tip=1;save();menu('ntip')},6000)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function start(){let o={};try{o=JSON.parse(localStorage.getItem('amine2'))||{}}catch(e){}S={...structuredClone(NEW),...o};if(!S.key){S.key=[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join('');save()}if(S.city)HOME=C(S.city)||HOME;prefs();$('name').value=S.name;setLang(L[S.lang]?S.lang:guess());if(!S.seen)hello(0);else enter().catch(()=>{}).finally(arrive);opening();const quiet=f=>()=>f().catch(()=>{});quiet(pulse)();setInterval(quiet(pulse),5000);setInterval(quiet(check),15000);addEventListener('online',quiet(flush));
  addEventListener('resize',size);const vv=self.visualViewport;if(vv){const kb=()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}document.fonts?.ready.then(size);setInterval(sunset,30000);fly(HOME);
