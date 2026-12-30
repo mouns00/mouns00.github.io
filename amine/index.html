@@ -558,7 +558,7 @@ document.querySelectorAll('.x').forEach(b=>b.onclick=()=>open('read'));
 const save=()=>{try{localStorage.setItem('amine2',JSON.stringify(S))}catch(e){}};
 $('spread').onclick=()=>last&&share(last,true);
 $('wa').onclick=()=>last&&open_wa(last);
-const open_wa=p=>window.open('https://wa.me/?text='+encodeURIComponent(words(p,true)+'\n'+link(p)),'_blank','noopener');
+const open_wa=p=>{location.href=(/Android|iPhone|iPad/.test(navigator.userAgent)?'whatsapp://send?text=':'https://wa.me/?text=')+encodeURIComponent(words(p,true)+'\n'+link(p))};
 
 /* ---------- Globe ---------- */
 const V=THREE.Vector3,rad=Math.PI/180;
