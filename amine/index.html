@@ -409,7 +409,7 @@ addEventListener('keydown',e=>e.key==='Escape'&&$('hello').hidden&&$('read').hid
 let tt;function toast(m,fn){const t=$('toast');t.textContent=m;t.onclick=fn?()=>{t.classList.remove('on','tap');fn()}:null;t.classList.toggle('tap',!!fn);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),Math.max(2800,m.length*75))}
 let busy=false;
 function next(done){const q=Q[S.door]||[];if(done)q.shift();else if(q.length)q.push(q.shift());$('card').classList.add('out');setTimeout(()=>{go().finally(()=>$('card').classList.remove('out'))},still?0:160)}
-let tap=0;function say(){if(!cur){if(S.door<3){S.door=3;tabs();form();save();go()}return}const p=cur,c=p.c,col=DOOR[S.door],me=++tap;cur=null;S.tot++;if(total){total++;world()}if(S.door===1)S.dead++;save();sound('go');toast(p.common?T.common:T.sent+' '+country(c));
+let tap=0;function say(){if(!cur){if(S.door<3){S.door=3;tabs();form();save();go()}return}const p=cur,c=p.c,col=DOOR[S.door],me=++tap;cur=null;S.tot++;if(total){total++;world()}if(S.door===1)S.dead++;save();sound('go');if(!p.common)toast(T.sent+' '+country(c));
  rpc('say_amine',{p_id:p.id}).then(n=>{if(me===tap)S.tot=n;save();flush().catch(()=>{})},e=>{if(e.message==='limit')return toast(T.limit);S.pend.push(p.id);save()});
  // la doua suivante arrive tout de suite, pendant que la lumière vole
  Q[S.door]=(Q[S.door]||[]).filter(q=>q.id!==p.id);$('card').classList.add('out');setTimeout(()=>go(true).finally(()=>$('card').classList.remove('out')),still?0:130);
