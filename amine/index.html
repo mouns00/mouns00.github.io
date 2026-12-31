@@ -230,7 +230,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="ttext" hidden><div id="spot"></div><div id="tip"><p id="ttext"></p><div><button id="tskip"></button><span id="tnum" aria-hidden="true"></span><button class="go" id="tnext"></button></div></div></div>
 <script src="three.js"></script>
 <script>{
-const $=i=>document.getElementById(i),VER=24,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
+const $=i=>document.getElementById(i),VER=25,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
 const DOOR=['#7db4ff','#eceaff','#5ce4ff','#b78cff'];let W=[0,0,0];
 // porte, arabe, phonétique, source, féminin éventuel (traductions : l/<langue>.json, clé d)
 const DUA=[
@@ -380,6 +380,9 @@ let tap=0;function say(){if(!cur)return;const p=cur,c=p.c,col=DOOR[S.door],me=++
 function lift(){if(still||!Element.prototype.animate)return;const b=$('amine').getBoundingClientRect(),e=document.createElement('span'),x=b.left+b.width/2,y=b.top+b.height/2,X=G.w/2-G.x,Y=G.h/2-G.y-G.D*.2;e.className='lift';e.textContent='آمين';document.body.append(e);
  e.animate([{translate:`${x}px ${y}px`,scale:.6,opacity:0},{translate:`${x+(X-x)*.3}px ${y+(Y-y)*.3}px`,scale:1,opacity:1,offset:.35},{translate:`${X}px ${Y}px`,scale:.16,opacity:.9}],{duration:540,easing:'cubic-bezier(.4,0,.5,1)'}).onfinish=()=>e.remove()}
 const land=(c,col,k)=>{beam(c,col,k);ring(c,col,k);sparks(c,col,k)};
+// deux-points : espace insécable avant en français seulement
+const CO=()=>S.lang==='fr'?'\u00a0: ':S.lang==='zh'||S.lang==='ja'?'：':': ';
+
 /* Son : goutte d'eau et souffle, sans instrument */
 let AC,rev,on=true,bg;
 const voice=fetch('fond.mp3').then(r=>r.arrayBuffer()).catch(()=>null);
@@ -421,7 +424,7 @@ let total=null,prevN=0;const GOAL=1e6,shown=new Set;
 function world(){if(!T)return;const n=total||0,d=$('demo');if(prevN&&n>prevN){d.dataset.plus='+'+num(n-prevN);d.classList.remove('up');void d.offsetWidth;d.classList.add('up')}prevN=n||prevN;d.innerHTML=n?`<b>${num(n)}</b> ${T.world}`:'';$('goal').hidden=!n;$('gtxt').textContent=n?num(GOAL):'';$('gtxt').title=T.goal;$('gbar').style.width=Math.min(100,Math.max(1.5,n/GOAL*100))+'%'}
 async function pulse(){if(document.hidden)return;const p=await rpc('pulse');total=Math.max(total||0,p.n);world();p.l.forEach((x,i)=>{const k=x.c+x.d+x.t,a=place(x.c),b=place(x.t);if(shown.has(k)||x.c===HOME[1])return;shown.add(k);setTimeout(()=>shown.delete(k),45000);setTimeout(()=>{if(a!==b)arc(a,b,DOOR[x.d]);setTimeout(()=>{beam(b,DOOR[x.d],.45);keep(b,DOOR[x.d])},a===b?0:480)},i*400)});
  for(const x of p.d){if(shown.has(x.id)||x.id===last?.id)continue;shown.add(x.id);const c=place(x.c);beam(c,DOOR[x.d],.8);ring(c,DOOR[x.d],.8);keep(c,DOOR[x.d]);if(!S.seen||!T)continue;
-  if(x.d<3){W[x.d]++;tabs()}const id=x.id,dd=x.d;if(!$('read').hidden){toast(`${flag(c)} ${country(c)} : ${T.newd}, ${T.see}`,()=>{S.door=dd;tabs();form();save();loadQ(dd).then(()=>{const q=Q[dd],j=q.findIndex(p=>p.id===id);if(j>0)q.unshift(...q.splice(j,1));go()})});sound('land',.5)}await loadQ(x.d);if(S.door!==x.d)continue;if(!$('read').hidden&&(!cur||cur.common))go();else if(cur)Q[x.d]=[cur,...Q[x.d].filter(q=>q.id!==cur.id)]}}
+  if(x.d<3){W[x.d]++;tabs()}const id=x.id,dd=x.d;if(!$('read').hidden){toast(`${flag(c)} ${country(c)}${CO()}${T.newd}, ${T.see}`,()=>{S.door=dd;tabs();form();save();loadQ(dd).then(()=>{const q=Q[dd],j=q.findIndex(p=>p.id===id);if(j>0)q.unshift(...q.splice(j,1));go()})});sound('land',.5)}await loadQ(x.d);if(S.door!==x.d)continue;if(!$('read').hidden&&(!cur||cur.common))go();else if(cur)Q[x.d]=[cur,...Q[x.d].filter(q=>q.id!==cur.id)]}}
 let bip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').hidden=false});const inst=()=>{bip?.prompt();bip=null;$('inst').hidden=true};$('inst').onclick=inst;const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
 /* ---------- Menu et pages ---------- */
 let view='',tab='c',via=0,mineList=[];const ALONE=['rep','support','ntip','nhelp'];
@@ -446,7 +449,7 @@ $('hgo').onclick=async()=>{if(step<2)return hello(step+1);if(!$('okay').checked)
 const VIEW={
 '':()=>`<div class="tiles">${[['prof','user'],['mineA','heart'],['rank','cup']].map(([k,i])=>`<button data-v="${k}">${IC(i)}<span>${T[k]}</span></button>`).join('')}</div>${act('app',T.appsh,'share','or')}${bip||ios?act('inst',T.install,'down'):''}${GAP}${row('notif','bell')}${row('set','gear')}${row('help','help')}${GAP}${row('safe','flag')}${row('pv','lock')}${row('terms','doc')}`,
 prof:()=>`${garden()}${GAP}${fields()}${sw(['rank','inrank'])}<h3>${T.teach}</h3>${teach(1)}<p class="demo">${T.hnote}</p>`,
-mineA:async()=>{const m=await check(),ok=(await rpc('thanks').catch(()=>({mine:[]}))).mine;mineList=m.duas;const word=w=>`<p>${who(w.name,place(w.c))} : ${T.phr[w.p]}</p>`;
+mineA:async()=>{const m=await check(),ok=(await rpc('thanks').catch(()=>({mine:[]}))).mine;mineList=m.duas;const word=w=>`<p>${who(w.name,place(w.c))}${CO()}${T.phr[w.p]}</p>`;
  return `<div class="two">${[['given',m.given],['got',m.got],['today',m.today],['days',m.days]].map(([k,n])=>`<div><b>${num(n)}</b>${T[k]}</div>`).join('')}</div><h3>${T.mydua}</h3>${m.duas.map((d,i)=>`<div class="dua"><header><span class="ar" dir="rtl" lang="ar">${arab(d.d,d.w)}</span><b>${num(d.n)}</b></header>${d.m.map(word).join('')}<p>${d.j?`${num(d.j)} ${T.left}`:T.over}</p><div class="mini">${ok.includes(d.id)?`<span class="done">${T.isdone}</span>`:d.n?`<button data-a="done" data-i="${i}" class="or">${T.done}</button>`:''}${d.r?`<button data-a="again" data-i="${i}">${T.again}</button>`:''}<button data-a="wa" data-i="${i}">WhatsApp</button><button data-a="see" data-i="${i}">${T.share}</button><button data-a="del" data-i="${i}">${T.del}</button></div></div>`).join('')||none()}<h3>${T.last}</h3>${m.log.map(g=>`<div class="ln"><span>${g.c?who(g.name,place(g.c)):T.common}</span></div>`).join('')||none()}`},
 rank:async()=>{const k=await rpc('ranking'),a=tab==='c'?k.countries.map(x=>[country(place(x.c)),x.n,x.c===HOME[1],place(x.c)]):k.people.map(x=>[join(iso(x.name||T.anon),country(place(x.c))),x.n,x.me,place(x.c)]),top=a[0]?.[1]||1;
  return `<div class="seg"><button data-t="c" aria-pressed="${tab==='c'}">${T.byc}</button><button data-t="p" aria-pressed="${tab==='p'}">${T.byp}</button></div><p class="demo">${T.rnote}</p>${tab==='p'?sw(['rank','inrank'])+GAP+(k.pos&&!k.people.some(x=>x.me)?`<div class="ln rk me"><i>${num(k.pos)}</i><span>${T.you}</span><b>${num(S.tot)}</b></div>${GAP}`:''):''}${a.map((x,i)=>`<div class="ln rk g${i+1}${x[2]?' me':''}" style="--w:${(x[1]/top*100).toFixed(1)}%"><i>${num(i+1)}</i><em>${flag(x[3])}</em><span>${esc(x[0])}</span><b>${num(x[1])}</b></div>`).join('')||none()}<p class="demo">${T.allnote}</p>`},
@@ -495,7 +498,7 @@ $('fold').onclick=()=>{const m=$('read').classList.toggle('min');$('fold').setAt
 async function publish(){const b=$('pub');b.disabled=true;let id;try{await enter();id=await rpc('publish_dua',{p_dua:S.d,p_who:S.door===3?'all':S.w})}catch(e){return fail(e)}finally{b.disabled=false}
  last={id,d:S.d,w:S.door===3?'all':S.w,c:HOME};fit($('mar'),arab(S.d,last.w));$('feed').textContent=$('inbox').textContent='';$('n').textContent=num(0);$('nt').textContent=T.people;open('mine');const me=run,col=DOOR[S.door];let n=0,words=0;fly(HOME);land(HOME,col,1);wave(HOME);sound('land');swell();flash=1;flashCol.set(col);
  const tick=async()=>{if(me!==run)return;try{const m=await rpc('my_amines'),d=m.duas.find(x=>x.id===id);if(me!==run||!d)return;
-   if(d.n>n){d.l.slice(0,Math.min(d.n-n,8)).forEach((x,i)=>setTimeout(()=>{const c=place(x.c);if(x.c!==HOME[1])arc(c,HOME,col);beam(c,col,.55);keep(c,col);sound('land',.35);$('feed').textContent=`${flag(c)} ${country(c)} : ${T.amine}`},i*450));n=d.n;$('n').textContent=num(n);$('nt').textContent=n===1?T.amine:`${T.people} (${T.countries} : ${num(d.k)})`}
+   if(d.n>n){d.l.slice(0,Math.min(d.n-n,8)).forEach((x,i)=>setTimeout(()=>{const c=place(x.c);if(x.c!==HOME[1])arc(c,HOME,col);beam(c,col,.55);keep(c,col);sound('land',.35);$('feed').textContent=`${flag(c)} ${country(c)}${CO()}${T.amine}`},i*450));n=d.n;$('n').textContent=num(n);$('nt').textContent=n===1?T.amine:`${T.people} (${T.countries}${CO()}${num(d.k)})`}
    if(d.m.length>words){words=d.m.length;$('inbox').innerHTML=d.m.slice(0,4).map(w=>`<div class="ln">${IC('msg')}<span>${who(w.name,place(w.c))}<br>${T.phr[w.p]}</span></div>`).join('');size()}}catch(e){}
   timer=setTimeout(tick,2000)};timer=setTimeout(tick,1200);sail(col)}
 // la doua décolle vers le monde
@@ -701,7 +704,7 @@ async function start(){let o={};try{o=JSON.parse(localStorage.getItem('amine2'))
   // le téléphone a repris la mémoire 3D : on recharge les images
   cv.addEventListener('webglcontextlost',()=>K.forEach(k=>U[k].value=null));cv.addEventListener('webglcontextrestored',()=>load().catch(()=>{}));
   tex('moon','moon').catch(()=>{});
-  load().then(()=>{R.compile(scene,cam);born=lt=performance.now();if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur,G,CITY,guess,fly,rot:()=>[rx,ry,vx,vy,zoom],xy:c=>{const v=ll(c[2],c[3]).applyMatrix4(earth.matrixWorld).project(cam);return[(v.x+1)/2*G.w,(1-v.y)/2*G.h]}};requestAnimationFrame(loop)},()=>{})}
+  load().then(()=>{R.compile(scene,cam);born=lt=performance.now();if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur,G,CITY,guess,fly,q:x=>{ratio=x;size()},snap:()=>{sunK=0;gx=G.x;gy=G.y;dist=G.d;if(tx!==null){rx=tx;ry=tyy;vx=vy=0}},rot:()=>[rx,ry,vx,vy,zoom],xy:c=>{const v=ll(c[2],c[3]).applyMatrix4(earth.matrixWorld).project(cam);return[(v.x+1)/2*G.w,(1-v.y)/2*G.h]}};requestAnimationFrame(loop)},()=>{})}
  await setLang(S.lang);save();enterText();if(!S.seen)hello(0);else enter().catch(()=>{}).finally(arrive);
  const quiet=f=>()=>f().catch(()=>{});quiet(pulse)();setInterval(quiet(pulse),2000);setInterval(quiet(check),15000);addEventListener('online',quiet(flush))}
 start();
