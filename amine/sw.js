@@ -1,5 +1,5 @@
 // Page : réseau d'abord. Images, sons, polices et textes : copie locale d'abord.
-const V='?v=25',C='amine-25';
+const V='?v=26',C='amine-26';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','l/en.json'+V,'three.js','t/day1.webp','t/night1.webp','t/relief1.webp','t/clouds1.webp','icon-192.png','f/readex-latin.woff2','f/readex-arabic.woff2','f/amiri.woff2','f/alegreya.woff2'])).then(()=>self.skipWaiting())));
 // les textes déjà chargés et les images de la planète (t/, jamais modifiées sans changer de nom) passent dans la nouvelle copie, le reste est effacé
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const n=await caches.open(C);for(const k of await caches.keys())if(k!==C){const o=await caches.open(k);for(const r of await o.keys())if(r.url.includes('/l/')&&r.url.endsWith(V)||r.url.includes('/amine/t/'))await n.put(r,await o.match(r));await caches.delete(k)}await self.clients.claim()})()));

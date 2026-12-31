@@ -161,12 +161,14 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 #tskip{min-height:46px;padding:0 6px;color:var(--soft)}#tnext{width:auto;min-height:48px;padding:0 24px;font-size:17px}
 /* Petits écrans, tablettes, ordinateurs */
 @media(max-width:359px){h1{font-size:26px}h1 img{width:40px;height:40px}.hd{min-width:52px}.tabs button{font-size:11.5px}#sun{font-size:13.5px}.quick button{gap:5px;padding:0 4px}}
-@media(max-height:760px) and (max-width:799px){:root{--A:36px;--ct:11.5vh;--fw:38px}header{padding-top:calc(4px + var(--st))}#sun{top:calc(60px + var(--st));row-gap:5px}.panel{max-height:calc(100vh - 100px - var(--st));max-height:calc(100dvh - 100px - var(--st))}.tabs i{width:34px;height:34px}.tabs button{gap:5px;font-size:12px}#tabs{margin-top:calc(var(--A)*.4375 - 17px);margin-bottom:calc(var(--A)*.5 + 6px)}#card{padding-bottom:9px}#card .ar{--s:.86;font-size:calc(var(--k,28)*var(--z)*.86px);line-height:1.66;padding:2px 0}#card .tr{font-size:calc(16.5px*var(--z));line-height:1.3}#card .src{margin-top:5px}.who b{font-size:19px}#amine{min-height:56px;font-size:24px}#amine span{font-size:30px}#ask{min-height:46px;margin-top:8px;font-size:20px}.quick button{min-height:40px}#toast{top:calc(100px + var(--st))}}
+@media(max-height:940px) and (max-width:799px){:root{--A:36px;--ct:11.5vh;--fw:38px}header{padding-top:calc(4px + var(--st))}#sun{top:calc(60px + var(--st));row-gap:5px}.panel{max-height:calc(100vh - 100px - var(--st));max-height:calc(100dvh - 100px - var(--st))}.tabs i{width:34px;height:34px}.tabs button{gap:5px;font-size:12px}#tabs{margin-top:calc(var(--A)*.4375 - 17px);margin-bottom:calc(var(--A)*.5 + 6px)}#card{padding-bottom:9px}#card .ar{--s:.86;font-size:calc(var(--k,28)*var(--z)*.86px);line-height:1.66;padding:2px 0}#card .tr{font-size:calc(16.5px*var(--z));line-height:1.3}#card .src{margin-top:5px}.who b{font-size:19px}#amine{min-height:56px;font-size:24px}#amine span{font-size:30px}#ask{min-height:46px;margin-top:8px;font-size:20px}.quick button{min-height:40px}#toast{top:calc(100px + var(--st))}}
 @media(max-height:560px) and (max-width:799px){#card .src{display:none}#sun{display:none}.panel{max-height:calc(100dvh - 62px)}}
 @media(min-width:600px) and (max-width:799px){.panel{width:560px;margin-inline:auto}}
 @media(min-width:800px){:root{--A:0px;--side:24px}.panel{inset:auto 32px 32px auto;width:430px;max-height:calc(100dvh - 150px);padding-bottom:18px;border-radius:32px;box-shadow:0 30px 80px -30px #000}[dir=rtl] .panel{inset:auto auto 32px 32px}.panel::before{border-radius:32px 32px 0 0}.panel::after{inset-inline:20px}header{padding:20px 32px 0}#sun{top:88px;inset-inline-start:32px;inset-inline-end:auto;width:330px}#tabs{margin:20px 0 14px}#fold{display:none}#toast{top:96px}}
 /* Le croissant */
 @media(max-width:799px){#read{border-radius:0}#read::before{-webkit-mask:var(--cut) 0 0/100% var(--A) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--A) - .5px)/100% 100% no-repeat;mask:var(--cut) 0 0/100% var(--A) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--A) - .5px)/100% 100% no-repeat}#read::after{height:calc(var(--A) + 4px);background:var(--rim) 0 0/100% 100% no-repeat;filter:drop-shadow(0 0 7px #86a8ff)}}
+/* téléphone : la doua prend moins de place, la planète se voit entière */
+@media(max-height:940px) and (max-width:799px){#card .ar{font-size:calc(var(--k,28)*var(--z)*.8px);line-height:1.6}#card .tr{font-size:calc(16px*var(--z));line-height:1.27}.who b{font-size:17px}.tabs i{width:32px;height:32px}#amine{min-height:52px}#ask{min-height:44px}#card{padding-bottom:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:374px){:lang(ru) .quick button{font-size:11.6px;gap:4px;padding:0 2px}:lang(de) #tabs span{font-size:11px}}
 </style></head><body class="ent">
@@ -231,7 +233,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="ttext" hidden><div id="spot"></div><div id="tip"><p id="ttext"></p><div><button id="tskip"></button><span id="tnum" aria-hidden="true"></span><button class="go" id="tnext"></button></div></div></div>
 <script src="three.js"></script>
 <script>{
-const $=i=>document.getElementById(i),VER=25,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
+const $=i=>document.getElementById(i),VER=26,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
 const DOOR=['#7db4ff','#eceaff','#5ce4ff','#b78cff'];let W=[0,0,0];
 // porte, arabe, phonétique, source, féminin éventuel (traductions : l/<langue>.json, clé d)
 const DUA=[
@@ -604,7 +606,7 @@ const inOpening=()=>document.body.classList.contains('ent');
 function size(){const w=innerWidth,h=innerHeight,p=[...document.querySelectorAll('.panel')].find(x=>!x.hidden),wide=w>=800;if(R&&(w!==G.w||h!==G.h||ratio!==G.r)){R.setPixelRatio(ratio);R.setSize(w,h,false);G.r=ratio}cam.aspect=w/h;
  let D,x=w/2,y;if(inOpening()){D=Math.max(w*1.15,h*1.06);y=h*.62+D/2}
  else if(wide){D=Math.min((w-480)*.92,h*.8);x=document.documentElement.dir==='rtl'?w-(w-480)/2:(w-480)/2;y=h/2+34}
- else{const top=($('sun').getBoundingClientRect().bottom||56)+10,room=Math.max(h-(p?p.offsetHeight:0)+34,h*.42)-top;D=Math.min(w*.98,room/.62);y=top+Math.max(D,room-34)/2}
+ else{const top=($('sun').getBoundingClientRect().bottom||56)+10,room=Math.max(h-(p?p.offsetHeight:0)+34,h*.42)-top;D=Math.min(w*.92,room*1.03);y=top+Math.max(D,room)/2}
  G.d=Math.sqrt(1+(h/Math.tan(16*rad)/D)**2);G.x=w/2-x;G.y=h/2-y;G.w=w;G.h=h;G.D=D;G.t=performance.now();
  // sous le panneau (opaque), rien n'est dessiné : deux fois moins de travail pour le téléphone
  G.v=!inOpening()&&w<600&&p?Math.min(h,p.offsetTop+140):h}
