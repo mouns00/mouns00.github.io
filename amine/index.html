@@ -64,6 +64,7 @@ h1 img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(169,
 #goal{grid-column:1/-1;height:2px;border-radius:2px;background:rgba(169,190,255,.26)}#gbar{position:relative;display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#4aa8ff,#b88cff);transition:width 1.2s}[dir=rtl] #gbar{background:linear-gradient(-90deg,#4aa8ff,#b88cff)}
 #gbar::after{content:"";position:absolute;inset-inline-end:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px #7f9bff}
 #toast{position:fixed;z-index:7;top:calc(116px + var(--st));left:50%;translate:-50% -12px;width:max-content;max-width:calc(100vw - 36px);padding:11px 20px;border-radius:22px;text-align:center;font-size:15px;line-height:1.35;font-weight:500;background:rgba(27,19,96,.95);box-shadow:0 0 0 1px rgba(169,230,255,.45),0 14px 40px -10px #000,0 0 34px -10px var(--ice);opacity:0;transition:.35s;pointer-events:none}
+#iost{position:fixed;z-index:20;top:calc(8px + var(--st));left:10px;right:10px;display:flex;align-items:center;gap:8px;padding:10px 6px 10px 16px;border-radius:18px;font-size:15px;line-height:1.4;background:rgba(27,19,96,.97);box-shadow:0 0 0 1px rgba(169,230,255,.45),0 14px 40px -10px #000}#iost p{flex:1;margin:0}#iost button{flex:none;width:44px;height:44px;font-size:18px;color:var(--ice)}
 #toast.on{opacity:1;translate:-50% 0}#toast.tap{pointer-events:auto;cursor:pointer}
 /* Panneaux */
 .panel{position:fixed;z-index:2;inset:auto 0 var(--kb,0px);display:flex;flex-direction:column;max-height:calc(100vh - 118px - var(--st));max-height:calc(100dvh - 118px - var(--st));padding:0 var(--side) calc(14px + var(--sb));border-radius:30px 30px 0 0;background:linear-gradient(#0d083b,#060424) 0 130px/100% 100% no-repeat}
@@ -340,7 +341,7 @@ async function setLang(l){
  try{regions=new Intl.DisplayNames([loc()],{type:'region'})}catch(e){regions=null}
  for(const e of document.querySelectorAll('[data-x]'))e.textContent=T[e.dataset.x];
  for(const [i,k] of [['fold','planet'],['flag','rep'],['enter','enter']])$(i).setAttribute('aria-label',T[k]);
- $('amine').innerHTML=ar||l==='fa'?`<span>${T.amine}</span>`:`${T.amine}<span lang="ar">آمين</span>`;$('inst').textContent=T.install;$('tag').textContent=T.tag;$('cta').textContent=T.enter;
+ $('amine').innerHTML=ar||l==='fa'?`<span>${T.amine}</span>`:`${T.amine}<span lang="ar">آمين</span>`;$('inst').textContent=T.install;iosTip();$('tag').textContent=T.tag;$('cta').textContent=T.enter;
  tabs();if(cur!==undefined)show(cur,true);form();world();size()}
 function tabs(){for(const id of ['tabs','wtabs'])$(id).innerHTML=[3,0,1,2].map(i=>`<button data-i="${i}" style="--d:${DOOR[i]}" aria-pressed="${i===S.door}"><i>${IC(['life','moon','far','globe'][i])}</i><span>${T[['living','dead','lost','all'][i]]}</span>${id==='tabs'&&W[i]?`<b>${W[i]>9?'9+':W[i]}</b>`:''}</button>`).join('');
  document.documentElement.style.setProperty('--c',DOOR[S.door])}
@@ -423,6 +424,8 @@ async function pulse(){if(document.hidden)return;const p=await rpc('pulse');tota
  for(const x of p.d){if(shown.has(x.id)||x.id===last?.id)continue;shown.add(x.id);const c=place(x.c);beam(c,DOOR[x.d],.8);ring(c,DOOR[x.d],.8);keep(c,DOOR[x.d]);if(!S.seen||!T)continue;
   if(x.d<3){W[x.d]++;tabs()}const id=x.id,dd=x.d;if(!$('read').hidden){toast(`${flag(c)} ${country(c)} : ${T.newd}, ${T.see}`,()=>{S.door=dd;tabs();form();save();loadQ(dd).then(()=>{const q=Q[dd],j=q.findIndex(p=>p.id===id);if(j>0)q.unshift(...q.splice(j,1));go()})});sound('land',.5)}await loadQ(x.d);if(S.door!==x.d)continue;if(!$('read').hidden&&(!cur||cur.common))go();else if(cur)Q[x.d]=[cur,...Q[x.d].filter(q=>q.id!==cur.id)]}}
 let bip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('inst').hidden=false});const inst=()=>{bip?.prompt();bip=null;$('inst').hidden=true};$('inst').onclick=inst;const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone;
+// iPhone : les étapes d'installation s'affichent à l'ouverture, jusqu'à ce qu'on les ferme
+let iosOff;function iosTip(){if(!ios||iosOff)return;let d=$('iost');if(!d){d=document.createElement('div');d.id='iost';d.setAttribute('role','note');document.body.append(d);d.onclick=e=>{if(e.target.closest('button')){iosOff=1;d.remove()}}}d.innerHTML=`<p><b>${T.install}</b><br><span dir="ltr">Safari</span> · ${T.ios}</p><button aria-label="${T.later}">✕</button>`}
 /* ---------- Menu et pages ---------- */
 let view='',tab='c',via=0,mineList=[];const ALONE=['rep','support','ntip','nhelp'];
 const row=(k,i,c='')=>`<button class="ln ${c}" data-v="${k}">${IC(i)}<span>${T[k]}</span></button>`,act=(a,t,i,c='')=>`<button class="ln ${c}" data-a="${a}">${i?IC(i):''}<span>${t}</span></button>`,GAP='<div class="gap"></div>';
