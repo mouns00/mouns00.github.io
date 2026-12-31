@@ -4,7 +4,7 @@
 <meta name="description" content="Une doua, un amine, le monde entier. One dua, one ameen, the whole world."><meta name="theme-color" content="#04031a">
 <meta property="og:title" content="Amine · آمين"><meta property="og:description" content="Une doua, un amine, le monde entier. One dua, one ameen, the whole world."><meta property="og:image" content="https://mouns00.github.io/amine/partage.jpg"><meta property="og:url" content="https://mouns00.github.io/amine/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple.png">
-<link rel="preconnect" href="https://tnjhdvdmrxrteyzkkpbk.supabase.co" crossorigin><link rel="preload" href="night.webp" as="image"><link rel="preload" href="f/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://tnjhdvdmrxrteyzkkpbk.supabase.co" crossorigin><link rel="preload" href="t/day1.webp" as="fetch" crossorigin><link rel="preload" href="t/night1.webp" as="fetch" crossorigin><link rel="preload" href="t/relief1.webp" as="fetch" crossorigin><link rel="preload" href="t/clouds1.webp" as="fetch" crossorigin><link rel="preload" href="f/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Amine">
 <style>
 /* Polices : Alegreya et Amiri pour les textes sacrés et les titres, Readex Pro pour l'interface */
@@ -48,6 +48,7 @@ h2,h3,p,ul{margin:0}[hidden]{display:none!important}
 .i{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .flip{transform:scaleX(-1)}
 /* Ciel, en-tête, compteur du monde */
+main{display:contents}
 #globe{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .flat #globe{background:url(terre.webp) 50% 100%/cover no-repeat;transition:transform 1.4s cubic-bezier(.4,0,.2,1)}.flat:not(.ent) #globe{transform:translateY(-30vh)}
 header{position:fixed;z-index:1;inset:0 0 auto;display:flex;align-items:center;padding:calc(10px + var(--st)) calc(var(--side) - 6px) 0 var(--side);pointer-events:none}header>*{pointer-events:auto}[dir=rtl] header{padding-inline:var(--side) calc(var(--side) - 6px)}
@@ -135,7 +136,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 .gar{display:block;width:100%;height:auto;border-radius:26px}.gcap{margin:12px 0 0;text-align:center;font:600 20px/1.25 var(--serif)}.gcap b{font-variant-numeric:lining-nums;color:var(--gold)}
 /* Ouverture */
 .ent header,.ent #sun,.ent .panel{display:none!important}
-#enter{position:fixed;z-index:8;inset:0;width:100%;height:100%;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(4,3,26,.25),transparent 30% 62%,rgba(16,8,84,.5) 80%,rgba(4,3,26,.92));transition:opacity .7s,background .7s}#enter:active{transform:none}
+#enter{position:fixed;z-index:8;inset:0;width:100%;height:100%;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(4,3,26,.2),transparent 30% 64%,rgba(7,5,44,.36) 80%,rgba(4,3,26,.9));transition:opacity .7s,background .7s}#enter:active{transform:none}
 #enter>*{position:absolute;left:0;right:0;margin:auto;opacity:0;transition:opacity 1.1s,translate 1.1s cubic-bezier(.2,.7,.2,1),scale 1.1s}
 #bism{top:calc(5.5vh + var(--st));font:400 23px/1.6 Amiri,serif;color:var(--gold);opacity:1!important;animation:fade 1.6s both}@keyframes fade{from{opacity:0}}
 #cal{top:var(--ct);width:var(--cw);height:auto;overflow:visible;opacity:1!important;filter:drop-shadow(0 0 22px rgba(255,186,84,.55))}
@@ -166,6 +167,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 /* Le croissant */
 @media(max-width:799px){#read{border-radius:0}#read::before{-webkit-mask:var(--cut) 0 0/100% var(--A) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--A) - .5px)/100% 100% no-repeat;mask:var(--cut) 0 0/100% var(--A) no-repeat,linear-gradient(#000 0 0) 0 calc(var(--A) - .5px)/100% 100% no-repeat}#read::after{height:calc(var(--A) + 4px);background:var(--rim) 0 0/100% 100% no-repeat;filter:drop-shadow(0 0 7px #86a8ff)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:374px){:lang(ru) .quick button{font-size:11.6px;gap:4px;padding:0 2px}:lang(de) #tabs span{font-size:11px}}
 </style></head><body class="ent">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></symbol>
@@ -197,7 +199,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 </svg>
 <canvas id="globe" aria-hidden="true"></canvas>
 <header><h1><img src="icon-192.png" alt="" width="44" height="44">Amine</h1><button class="hd" id="mute" aria-pressed="true"><svg class="i"><use href="#i-on"/></svg><small data-x="sound"></small></button><button class="hd" id="bell"><svg class="i"><use href="#i-bell"/></svg><small data-x="alerts"></small></button><button class="hd" id="burger"><svg class="i"><use href="#i-menu"/></svg><small data-x="menu"></small></button></header>
-<p id="sun"><span id="demo"></span><span id="gtxt"></span><span id="goal" hidden><b id="gbar"></b></span></p>
+<main><p id="sun"><span id="demo"></span><span id="gtxt"></span><span id="goal" hidden><b id="gbar"></b></span></p>
 <div id="toast" role="status"></div>
 <section class="panel" id="read">
  <button id="fold" aria-expanded="true" aria-controls="card"><svg class="i"><use href="#i-down"/></svg></button>
@@ -220,6 +222,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
  <div class="in"><p class="ar" id="mar" lang="ar" dir="rtl"></p><p class="n" id="n">0</p><p class="tr" id="nt"></p><p id="feed"></p><div id="inbox"></div></div>
  <div class="foot"><button class="go" id="spread"><svg class="i"><use href="#i-share"/></svg><span data-x="share"></span></button><button class="ln" id="wa"><svg class="i"><use href="#i-wa"/></svg><span>WhatsApp</span></button><p class="demo" data-x="priv" style="margin-bottom:0"></p></div>
 </section>
+</main>
 <button id="enter"><span id="bism" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
 <svg id="cal" viewBox="10 -950 1850 1210" aria-hidden="true"><defs><linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="-930" x2="0" y2="240"><stop stop-color="#fffaea"/><stop offset=".42" stop-color="#fbdb95"/><stop offset="1" stop-color="#dd9434"/></linearGradient><linearGradient id="gs" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="520" y2="160"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="k1" maskUnits="userSpaceOnUse" x="-60" y="-1010" width="2000" height="1340"><path class="pen" pathLength="1" stroke-width="190" d="M1622 -735C1600 -600 1632 -430 1645 -300S1652 -60 1638 20"/></mask><mask id="k2" maskUnits="userSpaceOnUse" x="-60" y="-1010" width="2000" height="1340"><path class="pen" pathLength="1" stroke-width="165" d="M1290 -232C1318 -322 1408 -312 1428 -180S1392 -72 1338 -108C1302 -130 1272 -150 1248 -168C1224 -92 1190 -44 1120 -43H772C704 -43 690 -130 682 -305C642 -205 602 -172 546 -176C514 -190 504 -232 510 -282C532 -200 552 -80 536 0C500 112 382 156 260 156S42 112 72 -40C86 -110 112 -152 136 -196"/></mask><mask id="k3" maskUnits="userSpaceOnUse" x="-60" y="-1010" width="2000" height="1340"><path class="pen" pathLength="1" stroke-width="150" d="M1850 -896C1700 -838 1560 -836 1402 -842L1436 -756"/></mask></defs><g fill="url(#gd)"><path mask="url(#k1)" d="M1619 -692Q1639 -735 1645 -672L1669 -428Q1699 -100 1655 -15Q1645 3 1636 0Q1626 -3 1627 -48Q1628 -86 1619 -174Q1610 -261 1592 -396L1571 -562Q1568 -583 1577 -603Z"/><path mask="url(#k2)" d="M571 -132Q573 -98 572 -72Q571 -47 566 -27Q562 -8 558 6Q554 21 550 31Q537 68 513 100Q489 132 454 160Q383 216 266 216Q89 216 56 100Q23 -16 119 -177Q129 -193 141 -186Q154 -178 143 -158Q74 -31 101 22Q138 95 270 93Q351 92 428 54Q503 17 520 -15Q532 -60 478 -171Q473 -181 477 -194L494 -257Q503 -287 520 -273Q565 -234 571 -132ZM758 15Q706 7 686 -30Q676 -48 666 -82Q657 -117 649 -168Q616 -128 568 -120Q531 -116 516 -152Q505 -179 509 -202Q514 -226 536 -231Q536 -231 537 -231Q541 -232 545 -232Q549 -233 553 -232Q618 -220 652 -296Q662 -317 683 -316Q703 -315 706 -288Q712 -224 719 -186Q726 -147 732 -134Q744 -108 763 -105Q803 -99 795 -40Q789 3 774 12Q770 13 766 14Q763 16 758 15ZM946 19Q892 19 845 18Q798 17 759 15Q739 13 733 -11L720 -55Q713 -84 728 -95Q742 -105 760 -105Q846 -102 946 -102Q996 -102 1032 -102Q1069 -103 1092 -104Q1138 -105 1152 -102Q1163 -99 1169 -85Q1175 -69 1171 -55L1158 -11Q1152 14 1133 15Q1094 17 1047 18Q1000 19 946 19ZM1364 -333Q1438 -331 1466 -149Q1469 -132 1460 -121L1411 -57Q1398 -41 1376 -45Q1295 -65 1243 -117Q1201 14 1131 15Q1111 15 1102 -14Q1093 -43 1093 -67Q1093 -91 1114 -101Q1118 -103 1122 -104Q1127 -105 1131 -105Q1185 -108 1221 -161Q1226 -169 1242 -194Q1257 -220 1281 -263Q1320 -333 1364 -333ZM1292 -220Q1327 -186 1382 -174Q1383 -217 1353 -231Q1323 -245 1292 -220Z"/><path mask="url(#k3)" d="M1793 -916Q1820 -924 1828 -902Q1837 -880 1818 -868Q1702 -791 1473 -803Q1455 -760 1437 -758Q1426 -758 1420 -764L1377 -811Q1361 -828 1372 -847L1401 -891Q1412 -908 1446 -902Q1536 -886 1623 -890Q1710 -893 1793 -916Z"/><path class="dot" d="M649 75Q655 67 666 70Q686 77 705 88Q724 99 740 113Q748 121 743 131L695 207Q687 218 677 209Q673 205 660 196Q646 188 624 175L591 229Q584 239 573 231Q568 227 550 216Q531 205 500 186Q489 180 497 169L545 97Q551 89 562 92Q592 102 618 121Z"/><path class="dot" d="M289 -480Q295 -488 306 -485Q326 -478 344 -467Q363 -456 379 -442Q387 -434 382 -424L334 -348Q327 -338 316 -346Q306 -354 244 -391Q233 -398 240 -408Z"/></g><path id="sweep" fill="url(#gs)" opacity="0" d="M1619 -692Q1639 -735 1645 -672L1669 -428Q1699 -100 1655 -15Q1645 3 1636 0Q1626 -3 1627 -48Q1628 -86 1619 -174Q1610 -261 1592 -396L1571 -562Q1568 -583 1577 -603ZM1793 -916Q1820 -924 1828 -902Q1837 -880 1818 -868Q1702 -791 1473 -803Q1455 -760 1437 -758Q1426 -758 1420 -764L1377 -811Q1361 -828 1372 -847L1401 -891Q1412 -908 1446 -902Q1536 -886 1623 -890Q1710 -893 1793 -916ZM571 -132Q573 -98 572 -72Q571 -47 566 -27Q562 -8 558 6Q554 21 550 31Q537 68 513 100Q489 132 454 160Q383 216 266 216Q89 216 56 100Q23 -16 119 -177Q129 -193 141 -186Q154 -178 143 -158Q74 -31 101 22Q138 95 270 93Q351 92 428 54Q503 17 520 -15Q532 -60 478 -171Q473 -181 477 -194L494 -257Q503 -287 520 -273Q565 -234 571 -132ZM758 15Q706 7 686 -30Q676 -48 666 -82Q657 -117 649 -168Q616 -128 568 -120Q531 -116 516 -152Q505 -179 509 -202Q514 -226 536 -231Q536 -231 537 -231Q541 -232 545 -232Q549 -233 553 -232Q618 -220 652 -296Q662 -317 683 -316Q703 -315 706 -288Q712 -224 719 -186Q726 -147 732 -134Q744 -108 763 -105Q803 -99 795 -40Q789 3 774 12Q770 13 766 14Q763 16 758 15ZM946 19Q892 19 845 18Q798 17 759 15Q739 13 733 -11L720 -55Q713 -84 728 -95Q742 -105 760 -105Q846 -102 946 -102Q996 -102 1032 -102Q1069 -103 1092 -104Q1138 -105 1152 -102Q1163 -99 1169 -85Q1175 -69 1171 -55L1158 -11Q1152 14 1133 15Q1094 17 1047 18Q1000 19 946 19ZM1364 -333Q1438 -331 1466 -149Q1469 -132 1460 -121L1411 -57Q1398 -41 1376 -45Q1295 -65 1243 -117Q1201 14 1131 15Q1111 15 1102 -14Q1093 -43 1093 -67Q1093 -91 1114 -101Q1118 -103 1122 -104Q1127 -105 1131 -105Q1185 -108 1221 -161Q1226 -169 1242 -194Q1257 -220 1281 -263Q1320 -333 1364 -333ZM1292 -220Q1327 -186 1382 -174Q1383 -217 1353 -231Q1323 -245 1292 -220ZM649 75Q655 67 666 70Q686 77 705 88Q724 99 740 113Q748 121 743 131L695 207Q687 218 677 209Q673 205 660 196Q646 188 624 175L591 229Q584 239 573 231Q568 227 550 216Q531 205 500 186Q489 180 497 169L545 97Q551 89 562 92Q592 102 618 121ZM289 -480Q295 -488 306 -485Q326 -478 344 -467Q363 -456 379 -442Q387 -434 382 -424L334 -348Q327 -338 316 -346Q306 -354 244 -391Q233 -398 240 -408Z"/></svg>
 <span id="word">Amine</span><span id="tag"></span><span id="tot"></span><span id="cta"></span></button>
@@ -227,7 +230,7 @@ label{display:block;font-size:14.5px;color:var(--soft)}label>input:not([type]){m
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="ttext" hidden><div id="spot"></div><div id="tip"><p id="ttext"></p><div><button id="tskip"></button><span id="tnum" aria-hidden="true"></span><button class="go" id="tnext"></button></div></div></div>
 <script src="three.js"></script>
 <script>{
-const $=i=>document.getElementById(i),VER=23,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
+const $=i=>document.getElementById(i),VER=24,less=matchMedia('(prefers-reduced-motion:reduce)').matches;let still=less;
 const DOOR=['#7db4ff','#eceaff','#5ce4ff','#b78cff'];let W=[0,0,0];
 // porte, arabe, phonétique, source, féminin éventuel (traductions : l/<langue>.json, clé d)
 const DUA=[
@@ -336,7 +339,7 @@ async function setLang(l){
  const H=document.documentElement,ar=/^(ar|ur)$/.test(l);S.lang=l;H.lang=l;H.dir=/^(ar|ur|fa)$/.test(l)?'rtl':'ltr';
  try{regions=new Intl.DisplayNames([loc()],{type:'region'})}catch(e){regions=null}
  for(const e of document.querySelectorAll('[data-x]'))e.textContent=T[e.dataset.x];
- for(const [i,k] of [['fold','planet'],['flag','rep'],['bell','notif'],['enter','enter']])$(i).setAttribute('aria-label',T[k]);
+ for(const [i,k] of [['fold','planet'],['flag','rep'],['enter','enter']])$(i).setAttribute('aria-label',T[k]);
  $('amine').innerHTML=ar||l==='fa'?`<span>${T.amine}</span>`:`${T.amine}<span lang="ar">آمين</span>`;$('inst').textContent=T.install;$('tag').textContent=T.tag;$('cta').textContent=T.enter;
  tabs();if(cur!==undefined)show(cur,true);form();world();size()}
 function tabs(){for(const id of ['tabs','wtabs'])$(id).innerHTML=[3,0,1,2].map(i=>`<button data-i="${i}" style="--d:${DOOR[i]}" aria-pressed="${i===S.door}"><i>${IC(['life','moon','far','globe'][i])}</i><span>${T[['living','dead','lost','all'][i]]}</span>${id==='tabs'&&W[i]?`<b>${W[i]>9?'9+':W[i]}</b>`:''}</button>`).join('');
@@ -371,8 +374,8 @@ let tap=0;function say(){if(!cur)return;const p=cur,c=p.c,col=DOOR[S.door],me=++
  rpc('say_amine',{p_id:p.id}).then(n=>{if(me===tap)S.tot=n;save();flush().catch(()=>{})},e=>{if(e.message==='limit')return toast(T.limit);S.pend.push(p.id);save()});
  // la doua suivante arrive tout de suite, pendant que la lumière vole
  Q[S.door]=(Q[S.door]||[]).filter(q=>q.id!==p.id);turn(()=>go(true));
- fly(c);if(c!==HOME)arc(HOME,c,col);setTimeout(()=>{land(c,col,1);flash=1;flashCol.set(col);keep(c,col);sound('land');swell();try{S.vib&&navigator.vibrate?.(25)}catch(e){}
-  setTimeout(()=>{if(me===tap&&cur&&!$('read').hidden)fly(cur.c)},900)},still?0:480)}
+ fly(c);if(c!==HOME)arc(HOME,c,col);setTimeout(()=>{land(c,col,1);wave(c);flash=1;flashCol.set(col);keep(c,col);sound('land');swell();try{S.vib&&navigator.vibrate?.(25)}catch(e){}
+  setTimeout(()=>{if(me===tap&&cur&&!$('read').hidden)fly(cur.c)},1500)},still?0:480)}
 // le mot « آمين » quitte le bouton et monte se poser sur la planète
 function lift(){if(still||!Element.prototype.animate)return;const b=$('amine').getBoundingClientRect(),e=document.createElement('span'),x=b.left+b.width/2,y=b.top+b.height/2,X=G.w/2-G.x,Y=G.h/2-G.y-G.D*.2;e.className='lift';e.textContent='آمين';document.body.append(e);
  e.animate([{translate:`${x}px ${y}px`,scale:.6,opacity:0},{translate:`${x+(X-x)*.3}px ${y+(Y-y)*.3}px`,scale:1,opacity:1,offset:.35},{translate:`${X}px ${Y}px`,scale:.16,opacity:.9}],{duration:540,easing:'cubic-bezier(.4,0,.5,1)'}).onfinish=()=>e.remove()}
@@ -453,7 +456,7 @@ notif:async()=>{const m=await check();S.read=got;$('bell').classList.remove('new
 set:()=>`<div class="ln">${IC('lang')}<span>${T.langu}</span>${langs()}</div>${GAP}`+[['bg','bgv'],['fx','fx'],['vib','vib']].map(sw).join('')+GAP+[['calm','calm'],['big','big']].map(sw).join(''),
 safe:()=>ul(T.rules)+GAP+act('unblk',T.unblk,'user'),
 help:()=>how()+`<p class="demo">${T.allnote}</p>`,
-pv:()=>ul([...T.ptext,`<a href="mailto:mounir.ouali.1987@gmail.com">mounir.ouali.1987@gmail.com</a>`,`<a href="privacy.html">mouns00.github.io/amine/privacy.html</a>`])+GAP+act('erase',T.erase,'','bad'),terms:()=>ul(T.ttext),
+pv:()=>ul([...T.ptext,`<a href="mailto:mounir.ouali.1987@gmail.com">mounir.ouali.1987@gmail.com</a>`,`<a href="privacy.html">mouns00.github.io/amine/privacy.html</a>`])+GAP+act('erase',T.erase,'','bad'),terms:()=>ul(T.ttext)+`<p class="demo" dir="ltr">Amine ${VER} · Images: NASA</p>`,
 rep:()=>T.r.map((x,i)=>`<button class="ln" data-a="rep" data-i="${i+1}"><span>${x}</span></button>`).join('')+GAP+act('blk',T.blk,'user','bad'),
 support:()=>`<p class="demo" style="margin-top:0">${esc(whoOf(cur))}</p>`+T.phr.map((x,i)=>`<button class="ln" data-a="phr" data-i="${i}"><span>${x}</span></button>`).join('')};
 async function menu(v){view=v;$('mh').textContent=v==='rep'?T.repq:v==='support'?T.sendw:ALONE.includes(v)?T.notif:T[v||'menu'];let h=VIEW[v]();if(h.then){if($('menu').hidden||!$('mb').querySelector('.seg'))$('mb').innerHTML='<p class="demo">…</p>';open('menu');try{h=await h}catch(e){fail(e);h=`<p class="demo">${T.off}</p>`}if(view!==v||$('menu').hidden)return}$('mb').innerHTML=h;open('menu');$('mb').scrollTop=0}
@@ -471,7 +474,7 @@ $('mb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {v,k,t
  if(a==='ntest')rpc('push_test').then(()=>toast(T.nsent),fail);
  if(a==='app')send(T.appmsg,link());
  if(a==='inst')bip?inst():toast(T.ios);
- if(a==='again'){b.disabled=true;const m=mineList[i];rpc('relaunch_dua',{p_id:m.id}).then(()=>{open('read');toast(T.redo);const col=DOOR[m.w==='all'?3:DUA[m.d][0]];fly(HOME);land(HOME,col,1);sound('land');swell();sail(col)},fail)}
+ if(a==='again'){b.disabled=true;const m=mineList[i];rpc('relaunch_dua',{p_id:m.id}).then(()=>{open('read');toast(T.redo);const col=DOOR[m.w==='all'?3:DUA[m.d][0]];fly(HOME);land(HOME,col,1);wave(HOME);sound('land');swell();sail(col)},fail)}
  if(a==='see')share(item(mineList[i]),true);
  if(a==='wa')open_wa(item(mineList[i]));
  if(a==='done'&&twice(b))rpc('dua_done',{p_id:mineList[i].id}).then(()=>{toast(T.done);sound('land',.5);menu('mineA')},fail);
@@ -490,7 +493,7 @@ $('send').onclick=()=>cur&&share(cur);$('spread').onclick=()=>last&&share(last,t
 $('fold').onclick=()=>{const m=$('read').classList.toggle('min');$('fold').setAttribute('aria-expanded',!m);size()};
 /* Ma doua : les amine arrivent en direct */
 async function publish(){const b=$('pub');b.disabled=true;let id;try{await enter();id=await rpc('publish_dua',{p_dua:S.d,p_who:S.door===3?'all':S.w})}catch(e){return fail(e)}finally{b.disabled=false}
- last={id,d:S.d,w:S.door===3?'all':S.w,c:HOME};fit($('mar'),arab(S.d,last.w));$('feed').textContent=$('inbox').textContent='';$('n').textContent=num(0);$('nt').textContent=T.people;open('mine');const me=run,col=DOOR[S.door];let n=0,words=0;fly(HOME);land(HOME,col,1);sound('land');swell();flash=1;flashCol.set(col);
+ last={id,d:S.d,w:S.door===3?'all':S.w,c:HOME};fit($('mar'),arab(S.d,last.w));$('feed').textContent=$('inbox').textContent='';$('n').textContent=num(0);$('nt').textContent=T.people;open('mine');const me=run,col=DOOR[S.door];let n=0,words=0;fly(HOME);land(HOME,col,1);wave(HOME);sound('land');swell();flash=1;flashCol.set(col);
  const tick=async()=>{if(me!==run)return;try{const m=await rpc('my_amines'),d=m.duas.find(x=>x.id===id);if(me!==run||!d)return;
    if(d.n>n){d.l.slice(0,Math.min(d.n-n,8)).forEach((x,i)=>setTimeout(()=>{const c=place(x.c);if(x.c!==HOME[1])arc(c,HOME,col);beam(c,col,.55);keep(c,col);sound('land',.35);$('feed').textContent=`${flag(c)} ${country(c)} : ${T.amine}`},i*450));n=d.n;$('n').textContent=num(n);$('nt').textContent=n===1?T.amine:`${T.people} (${T.countries} : ${num(d.k)})`}
    if(d.m.length>words){words=d.m.length;$('inbox').innerHTML=d.m.slice(0,4).map(w=>`<div class="ln">${IC('msg')}<span>${who(w.name,place(w.c))}<br>${T.phr[w.p]}</span></div>`).join('');size()}}catch(e){}
@@ -508,41 +511,56 @@ document.querySelectorAll('.x').forEach(b=>b.onclick=()=>open('read'));
 const V=THREE.Vector3,rad=Math.PI/180;
 const ll=(la,lo,r=1)=>new V(Math.cos(la*rad)*Math.cos(lo*rad)*r,Math.sin(la*rad)*r,-Math.cos(la*rad)*Math.sin(lo*rad)*r);
 let R;try{R=new THREE.WebGLRenderer({canvas:$('globe'),antialias:true})}catch(e){}
-const scene=new THREE.Scene,cam=new THREE.PerspectiveCamera(32,1,.1,100),earth=new THREE.Group;scene.add(earth);
+const scene=new THREE.Scene,cam=new THREE.PerspectiveCamera(32,1,.1,100),earth=new THREE.Group;scene.add(earth);earth.rotation.order='ZXY';
 let rx=20*rad,ry=-Math.PI/2-10*rad,tx=null,tyy=null,dist=1,flash=0,idle=0;const flashCol=new THREE.Color('#ffd27a');
 function sunPos(t=new Date){const d=t/864e5-10957.5,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d,l=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=23.439*rad;
  const ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l))/rad,gm=(18.697374558+24.06570982441908*d)*15;return ll(Math.asin(Math.sin(e)*Math.sin(l))/rad,((ra-gm)%360+540)%360-180)}
-const U={day:{value:null},night:{value:null},maps:{value:null},sky:{value:null},sun:{value:sunPos()},eye:{value:new V},t:{value:0},fl:{value:0},fc:{value:flashCol}};
+const U={day:{value:null},night:{value:null},relief:{value:null},clouds:{value:null},sky:{value:null},sun:{value:sunPos()},eye:{value:new V},t:{value:0},fl:{value:0},fc:{value:flashCol},wp:{value:new V(0,1,0)},wq:{value:1}};
 const vs='varying vec2 u;varying vec3 p;void main(){u=uv;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const globe=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:`
-varying vec2 u;varying vec3 p;uniform sampler2D day,night,maps;uniform vec3 sun,eye,fc;uniform float t,fl;
-float hs(vec3 q){q=fract(q*.3183+.1);q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}
-float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float gr(vec3 q){return ns(q*90.)*.5+ns(q*190.)*.3+ns(q*410.)*.2;}
-vec3 sharp(sampler2D s,vec2 v){vec2 d=vec2(1./4096.,1./2048.);vec3 c=texture2D(s,v).rgb;return max(c*2.6-.4*(texture2D(s,v+vec2(d.x,0.)).rgb+texture2D(s,v-vec2(d.x,0.)).rgb+texture2D(s,v+vec2(0.,d.y)).rgb+texture2D(s,v-vec2(0.,d.y)).rgb),0.);}
-void main(){vec3 n=normalize(p),e=normalize(eye-p);vec3 E=normalize(vec3(n.z,0.,-n.x)+1e-5),N=cross(n,E);
- vec2 px=vec2(1./2048.,1./1024.);float h=texture2D(maps,u).r;
- float hx=texture2D(maps,u+vec2(px.x,0.)).r-h,hy=texture2D(maps,u+vec2(0.,px.y)).r-h;
- float w0=texture2D(maps,u).g,g0=gr(n),land=1.-w0;
- float gx=gr(n+E*.003)-g0,gy=gr(n+N*.003)-g0;
- vec3 b=normalize(n-(E*hx+N*hy)*7.-(E*gx+N*gy)*.55*land);
- vec2 cu=u+vec2(t*.00025,0.);float c=smoothstep(.08,.95,texture2D(maps,cu).b);
- float sh=texture2D(maps,cu+vec2(dot(sun,E),dot(sun,N))*.004).b;
- float d=dot(n,sun),lit=smoothstep(-.1,.28,d),w=texture2D(maps,u).g;
- vec3 a=sharp(day,u);a*=1.+(g0-.5)*.45*land;a=pow(a,vec3(.88))*1.18;a=mix(a,a*vec3(.75,1.,1.15),w*.5);
- vec3 col=a*(max(dot(b,sun),0.)*1.12+.06)*(1.-sh*.4)*lit;
- float r0=max(dot(reflect(-sun,n),e),0.);col+=(vec3(.62,.78,1.)*pow(r0,10.)*.13+vec3(1.,.94,.84)*pow(r0,42.)*.2+vec3(1.,.97,.9)*pow(r0,260.)*.5)*w*lit*(1.-c);
- col=mix(col,vec3(1.)*(max(d,0.)*.95+.05)*lit,c*.6);
- vec3 moon=normalize(e+E*-.7+N*.5);float mr=.35+.65*max(dot(b,moon),0.);
- col+=(a*vec3(.62,.74,1.05)*mr*.62+vec3(.008,.022,.05)*w)*(1.-lit)+vec3(.10,.13,.22)*c*(1.-lit)*.45;
- vec3 ng=sharp(night,u);col+=(pow(ng,vec3(1.3))*vec3(1.1,1.,.85)+vec3(1.,.72,.36)*pow(ng.r,1.1)*1.7+vec3(.004,.010,.016))*(1.-lit)*(1.-c*.35);
- col+=vec3(.95,.34,.10)*exp(-pow((d-.03)/.075,2.))*(.10+c*.3);
- float f=pow(1.-max(dot(n,e),0.),3.2);col+=vec3(.28,.58,1.)*f*(lit*.8+.10);
- col+=fc*fl*(f*.9+.05);gl_FragColor=vec4(col,1.);}`}));earth.add(globe);
+// la Terre : photos de la NASA, éclairées par le vrai soleil
+const globe=new THREE.Mesh(new THREE.SphereGeometry(1,160,112),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:`
+varying vec2 u;varying vec3 p;uniform sampler2D day,night,relief,clouds;uniform vec3 sun,eye,fc,wp;uniform float t,fl,wq;
+vec4 T(sampler2D s,vec2 v){return texture2D(s,vec2(v.x,1.-v.y));}
+float H(vec2 v){return max(T(relief,v).r,.25);}
+void main(){vec3 n=normalize(p),e=normalize(eye-p),E=normalize(vec3(n.z,0.,-n.x)+1e-5),N=cross(n,E);
+ float mu=dot(n,sun),ne=max(dot(n,e),0.),cl=max(sqrt(1.-n.y*n.y),.18),v=1.-ne;
+ // sol : relief éclairé par le vrai soleil
+ float r0=T(relief,u).r,w=1.-smoothstep(.13,.22,r0),h=max(r0,.25);vec2 px=vec2(1./2048.,1./1024.);
+ vec3 b=normalize(n-(E*(H(u+vec2(px.x,0.))-h)/cl+N*(H(u+vec2(0.,px.y))-h))*8.*(1.-w)*smoothstep(-.02,.3,mu+.1)),a=pow(T(day,u).rgb,vec3(2.2));
+ // nuages : décalés par leur altitude, ombrés entre eux, ils glissent au-dessus du sol
+ vec2 dr=vec2(t*.00016,0.),U=u+dr+vec2(dot(e,E)/cl/6.2832,dot(e,N)/3.1416)/max(ne,.3)*.0055,sd=vec2(dot(sun,E)/cl*.5,dot(sun,N))/max(mu,.25);
+ float c=T(clouds,U).r,f=T(clouds,U*3.+vec2(t*.0005,.31)).r,cs=T(clouds,U+sd*.0022).r,sh=T(clouds,u+dr+sd*.0034).r;
+ float al=smoothstep(.03,.95,c*(.88+.3*f));
+ float D=smoothstep(-.1,.2,mu),nt=1.-smoothstep(-.16,.05,mu),tw=exp(-pow((mu+.01)/.065,2.));
+ vec3 sl=exp(-vec3(.03,.085,.21)/(max(mu,0.)+.085))/vec3(.973,.925,.824);
+ vec3 col=a*(sl*max(dot(b,sun),0.)*1.5+vec3(.035,.06,.105))*D*(1.-sh*.6);
+ // mer : reflet du ciel et du soleil
+ float nh=max(dot(n,normalize(sun+e)),0.);col+=(vec3(.10,.22,.46)*(.02+pow(v,5.))+sl*vec3(1.,.92,.78)*(pow(nh,70.)*.16+pow(nh,520.)*.9)*(.55+f))*w*D;
+ vec3 cc=(sl*max(mu*.92+.08,0.)*clamp(1.-(cs-c)*2.2,.35,1.25)*(.72+.3*c)+vec3(.045,.075,.13))*D;col=mix(col,cc,al*.95);
+ // nuit : lumières des villes, halo sous les nuages, clair de lune
+ float L=T(night,u).r,B=texture2D(night,vec2(u.x,1.-u.y),3.6).r;
+ col+=((vec3(1.,.62,.26)*pow(L,1.4)*1.5+vec3(1.,.88,.66)*pow(L,3.5)*2.2)*(1.-al*.85)+vec3(1.,.5,.18)*B*(.35+al*.3))*nt;
+ vec3 mo=normalize(e+E*-.6+N*.5),am=mix(vec3(dot(a,vec3(.3,.6,.1))),a,.42);col+=(am*vec3(.12,.16,.27)*(.25+.75*max(dot(b,mo),0.))*(1.-al)*.7+vec3(.020,.028,.052)*al+vec3(.001,.003,.009))*nt;
+ // air : voile bleu qui s'épaissit vers le bord, crépuscule orangé
+ float ls=smoothstep(-.18,.4,mu);col=mix(col,vec3(.17,.42,.95)*ls,(pow(v,2.8)*.62+.04)*ls);
+ col+=vec3(.62,.25,.10)*tw*pow(v,3.)*(.10+al*.35)+vec3(.04,.11,.36)*pow(v,4.)*(.3+.5*nt)*.42;
+ col+=fc*fc*fl*(pow(v,2.)*.9+.05);
+ // l'amine se répand : une vague de lumière glisse sur le sol et les nuages
+ if(wq<1.){float g=acos(clamp(dot(n,wp),-1.,1.)),R=1.75*(1.-pow(1.-wq,1.9)),k=1.-wq,m=exp(-pow((g-R)/(.025+.10*wq),2.))+smoothstep(R-.55,R,g)*step(g,R)*.28;col+=fc*fc*m*k*k*(.10+a*2.6+al*.75);}
+ col*=1.12;col=clamp(col*(2.51*col+.03)/(col*(2.43*col+.59)+.14),0.,1.);col=pow(col,vec3(1./2.2));
+ col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(col,1.);}
+`}));earth.add(globe);
 const air=new THREE.Mesh(new THREE.SphereGeometry(1.16,96,64),new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,side:THREE.BackSide,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fragmentShader:`
-varying vec3 p;uniform vec3 sun,eye,fc;uniform float fl;void main(){vec3 dir=normalize(p-eye);float m=length(cross(eye,dir));vec3 q=eye+dir*dot(-eye,dir);
- float g=exp(-max(m-1.,0.)*24.)*smoothstep(1.16,1.05,m);float l=smoothstep(-.35,.5,dot(normalize(q),sun));
- gl_FragColor=vec4(mix(vec3(.10,.22,.42),vec3(.32,.62,1.),l)*g*(l*.65+.14)+fc*fl*g*.9,1.);}`}));earth.add(air);
+varying vec3 p;uniform vec3 sun,eye,fc;uniform float fl;void main(){vec3 dir=normalize(p-eye);float m=length(cross(eye,dir)),x=max(m-1.,0.);vec3 q=normalize(eye+dir*dot(-eye,dir));
+ float s=dot(q,sun),l=smoothstep(-.28,.42,s),k=smoothstep(1.16,1.04,m),tw=exp(-pow((s+.04)/.16,2.));
+ vec3 c=mix(vec3(.10,.30,1.),vec3(.50,.80,1.),exp(-x*70.))*(exp(-x*62.)*.72+exp(-x*17.)*.11)*(l*.95+.07);
+ c+=vec3(1.,.45,.16)*exp(-x*58.)*tw*.34+vec3(1.,.72,.42)*pow(max(dot(dir,sun),0.),60.)*exp(-x*20.)*.5;
+ gl_FragColor=vec4((c+fc*fl*exp(-x*22.)*.9)*k,1.);}
+`}));earth.add(air);
+// la Lune de ce soir, dans sa vraie phase (0 = nouvelle lune, π = pleine lune)
+const moonAge=(d=new Date/864e5-10957.5)=>{const m=(134.963+13.064993*d)*rad,s=(357.529+.98560028*d)*rad,l=218.316+13.176396*d-280.459-.98564736*d,D=l*rad;return l*rad+(6.289*Math.sin(m)+1.274*Math.sin(2*D-m)+.658*Math.sin(2*D)-.186*Math.sin(s)-1.915*Math.sin(s))*rad};
+const moon=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.ShaderMaterial({uniforms:{m:{value:null},l:{value:new V},a:{value:0}},transparent:true,vertexShader:'varying vec2 u;varying vec3 n;void main(){u=uv;n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec2 u;varying vec3 n;uniform sampler2D m;uniform vec3 l;uniform float a;void main(){vec3 k=normalize(n);float d=dot(k,l),s=smoothstep(-.03,.1,d)*2.*max(d,0.)/(max(d,0.)+max(k.z,.05));gl_FragColor=vec4(vec3(1.,.965,.89)*pow(texture2D(m,vec2(u.x,1.-u.y)).r,1.25)*(s*1.2+.05),a*smoothstep(0.,.22,k.z)*mix(.32,1.,smoothstep(-.04,.2,d)));}'}));moon.visible=false;moon.rotation.set(.1,-Math.PI/2,0);scene.add(moon);
 // ciel : nébuleuse indigo calculée une fois (aucun fichier à charger), étoiles qui scintillent
 {const w=288,h=144,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),H=(a,b,c)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)},f=t=>t*t*(3-2*t),N=(a,b,c)=>{const i=Math.floor(a),j=Math.floor(b),k=Math.floor(c),u=f(a-i),v=f(b-j),w=f(c-k),L=(p,q,r)=>p+(q-p)*r;return L(L(L(H(i,j,k),H(i+1,j,k),u),L(H(i,j+1,k),H(i+1,j+1,k),u),v),L(L(H(i,j,k+1),H(i+1,j,k+1),u),L(H(i,j+1,k+1),H(i+1,j+1,k+1),u),v),w)},F=(a,b,c)=>N(a,b,c)*.55+N(a*2.1,b*2.1,c*2.1)*.3+N(a*4.3,b*4.3,c*4.3)*.15;
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const la=(.5-j/h)*Math.PI,lo=i/w*2*Math.PI,X=Math.cos(la)*Math.cos(lo),Y=Math.sin(la),Z=Math.cos(la)*Math.sin(lo),n=F(X*2.2+9,Y*2.2+4,Z*2.2+7),m=F(X*1.6+31,Y*1.6+2,Z*1.6+17),band=Math.exp(-Math.pow((X*.3+Y*.8-Z*.52)*2.1,2)),q=Math.pow(Math.max(0,n-.3)*1.7,1.6)*(.35+band),r=Math.max(0,m-.42)*2,o=(j*w+i)*4;im.data[o]=6+q*(70+r*95);im.data[o+1]=4+q*(40+(1-r)*34);im.data[o+2]=26+q*175;im.data[o+3]=255}
@@ -554,37 +572,44 @@ varying vec3 p;uniform vec3 sun,eye,fc;uniform float fl;void main(){vec3 dir=nor
 const spot=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(.12,'rgba(255,255,255,.85)');g.addColorStop(.35,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
 const add={transparent:true,depthWrite:false,blending:THREE.AdditiveBlending},fx=[],UP=new V(0,1,0),ZZ=new V(0,0,1);
 function fxAdd(o,life,fn){earth.add(o);fx.push({o,life,fn,s:performance.now()});fn(0)}
-function glow(c,col,size){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:spot,color:col,...add}));s.position.copy(ll(c[2],c[3],1.012));s.scale.setScalar(size);return s}
+// halo posé sur la Terre : jamais coupé par le sol, il s'éteint en passant derrière l'horizon (s.o = son éclat)
+const lit=new Set;function glow(c,col,size,air){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:spot,color:col,...add,depthTest:!!air}));s.position.copy(ll(c[2],c[3],1.006));s.scale.setScalar(size);s.o=1;if(!air)lit.add(s);return s}
 const star=new THREE.Sprite(new THREE.SpriteMaterial({map:spot,color:'#fff1d6',...add})),halo=new THREE.Sprite(new THREE.SpriteMaterial({map:spot,color:'#ffb867',opacity:.35,...add}));star.scale.setScalar(3.4);halo.scale.setScalar(12);earth.add(star,halo);
-const kept=[];function keep(c,col){const g=glow([0,0,c[2]+(Math.random()-.5)*5,c[3]+(Math.random()-.5)*5],col,.045);earth.add(g);kept.push(g);if(kept.length>160){const o=kept.shift();earth.remove(o);o.material.dispose()}}
+const kept=[];function keep(c,col){const g=glow([0,0,c[2]+(Math.random()-.5)*5,c[3]+(Math.random()-.5)*5],col,.045);earth.add(g);kept.push(g);if(kept.length>160){const o=kept.shift();earth.remove(o);lit.delete(o);o.material.dispose()}}
 function sparks(c,col,k){if(still)return;const n=90,v=ll(c[2],c[3]),d=[],a=new Float32Array(n*3);for(let i=0;i<n;i++)d.push(new V(Math.random()-.5,Math.random()-.5,Math.random()-.5).multiplyScalar(.5).addScaledVector(v,.25+Math.random()*.75).multiplyScalar(.6*k));
  const g=new THREE.BufferGeometry;g.setAttribute('position',new THREE.BufferAttribute(a,3));const m=new THREE.Points(g,new THREE.PointsMaterial({map:spot,color:col,size:.03,...add}));m.frustumCulled=false;
  fxAdd(m,3000,q=>{const e=1-Math.pow(1-q,3);for(let i=0;i<n;i++){a[i*3]=v.x*1.01+d[i].x*e;a[i*3+1]=v.y*1.01+d[i].y*e;a[i*3+2]=v.z*1.01+d[i].z*e}g.attributes.position.needsUpdate=true;m.material.opacity=(1-q)*(1-q)})}
-function ring(c,col,k){for(let i=0;i<3;i++)setTimeout(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(.93,1,96),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,...add}));const v=ll(c[2],c[3]);m.position.copy(v).multiplyScalar(1.006);m.quaternion.setFromUnitVectors(ZZ,v);
- fxAdd(m,2200,q=>{const r=.01+q*.3*k;m.scale.setScalar(r);m.position.copy(v).multiplyScalar(Math.sqrt(1-Math.min(r*r,.9))+.012);m.material.opacity=(1-q)*.8})},i*420)}
+function ring(c,col,k){for(let i=0;i<3;i++)setTimeout(()=>{const m=new THREE.Mesh(new THREE.RingGeometry(.6,1,96),new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)},a:{value:0}},side:THREE.DoubleSide,...add,vertexShader:'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform vec3 c;uniform float a;void main(){float r=length(v),k=pow(smoothstep(.6,.965,r),4.)*smoothstep(1.,.965,r);gl_FragColor=vec4(mix(c,vec3(1.),k*k*.5)*k*a,1.);}'}));const v=ll(c[2],c[3]);m.position.copy(v).multiplyScalar(1.006);m.quaternion.setFromUnitVectors(ZZ,v);
+ fxAdd(m,2200,q=>{const r=.01+q*.3*k;m.scale.setScalar(r);m.position.copy(v).multiplyScalar(Math.sqrt(1-Math.min(r*r,.9))+.012);m.material.uniforms.a.value=(1-q)*(1-q)*1.15})},i*420)}
 function beam(c,col,k){const v=ll(c[2],c[3]),h=.75*k,g=new THREE.CylinderGeometry(.02*k,.007*k,h,20,1,true);g.translate(0,h/2,0);
- const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)},q:{value:0}},side:THREE.DoubleSide,...add,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float q;void main(){float y=u.y;float a=pow(1.-y,1.6)*smoothstep(0.,.18,q)*smoothstep(1.,.45,q)*step(y,q*5.);gl_FragColor=vec4(mix(c,vec3(1.),.35)*a,1.);}'}));
+ const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)},q:{value:0}},side:THREE.DoubleSide,...add,vertexShader:'varying vec2 u;varying float e;void main(){u=uv;e=abs(normalize(normalMatrix*normal).z);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;varying float e;uniform vec3 c;uniform float q;void main(){float y=u.y,s=e*e*e;float a=pow(1.-y,2.)*smoothstep(0.,.18,q)*smoothstep(1.,.45,q)*smoothstep(q*5.,q*5.-.25,y)*s;gl_FragColor=vec4(mix(c,vec3(1.),s*.55)*a*1.25,1.);}'}));
  m.position.copy(v);m.quaternion.setFromUnitVectors(UP,v);fxAdd(m,3600,q=>{m.material.uniforms.q.value=q});
- const s=glow(c,col,.1);fxAdd(s,3600,q=>{const e=Math.sin(Math.min(q*5,1)*Math.PI/2)*(1-q);s.scale.setScalar(.08+.5*k*e);s.material.opacity=1-q*q})}
+ const s=glow(c,col,.1);fxAdd(s,3600,q=>{const e=Math.sin(Math.min(q*5,1)*Math.PI/2)*(1-q);s.scale.setScalar(.08+.5*k*e);s.o=1-q*q})}
 function arc(a,b,col){const A=ll(a[2],a[3]),B=ll(b[2],b[3]),w=A.angleTo(B);if(w<.02)return;const P=[];for(let i=0;i<=40;i++){const q=i/40,s=Math.sin(w)||1e-4;P.push(A.clone().multiplyScalar(Math.sin((1-q)*w)/s).add(B.clone().multiplyScalar(Math.sin(q*w)/s)).multiplyScalar(1.006+Math.sin(q*Math.PI)*(.05+w*.13)))}
  const cv=new THREE.CatmullRomCurve3(P),m=new THREE.Mesh(new THREE.TubeGeometry(cv,64,.0035,6),new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)},q:{value:0}},...add,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float q;void main(){float h=q*1.9;float a=step(u.x,h)*smoothstep(h-.75,h,u.x);gl_FragColor=vec4(mix(c,vec3(1.),pow(a,6.))*a,1.);}'}));
- fxAdd(m,1000,q=>{m.material.uniforms.q.value=q});const s=glow(a,col,.09);fxAdd(s,520,q=>{s.position.copy(cv.getPoint(Math.min(q,1)))})}
-function fly(c){tx=c[2]*rad-.42;const g=-Math.PI/2-c[3]*rad;tyy=ry+Math.atan2(Math.sin(g-ry),Math.cos(g-ry));idle=performance.now()+(still?600:3500);if(still){rx=tx;ry=tyy}}
-const G={x:0,y:0,d:0,w:1,h:1,D:1};let gx=0,gy=0,ratio=Math.min(devicePixelRatio,2.5);
+ fxAdd(m,1000,q=>{m.material.uniforms.q.value=q});const s=glow(a,col,.09,1);fxAdd(s,520,q=>{s.position.copy(cv.getPoint(Math.min(q,1)))})}
+// la Terre penche sur son axe ; aim() place une ville juste au-dessus du centre malgré l'inclinaison
+const ROLL=-.3;let vx=0,vy=0;
+function aim(c){const la=c[2]*rad,h=Math.asin(Math.max(-1,Math.min(1,Math.sin(ROLL)*Math.sin(.42)/Math.max(Math.cos(la),.3)))),k=Math.cos(la)*Math.cos(h);return[Math.atan2(Math.sin(la),k)-Math.asin(Math.cos(ROLL)*Math.sin(.42)/Math.hypot(Math.sin(la),k)),-Math.PI/2-c[3]*rad+h]}
+function fly(c){const [a,g]=aim(c);tx=a;tyy=ry+Math.atan2(Math.sin(g-ry),Math.cos(g-ry));idle=performance.now()+(still?600:3500);if(still){rx=tx;ry=tyy;vx=vy=0}}
+const G={x:0,y:0,d:0,w:1,h:1,D:1,r:0,v:1,t:0};let gx=0,gy=0,ratio=Math.min(devicePixelRatio,2.5);
 const inOpening=()=>document.body.classList.contains('ent');
 // place de la planète : horizon géant à l'ouverture, puis posée dans le croissant du panneau (à côté sur ordinateur)
-function size(){const w=innerWidth,h=innerHeight,p=[...document.querySelectorAll('.panel')].find(x=>!x.hidden),wide=w>=800;R?.setPixelRatio(ratio);R?.setSize(w,h,false);cam.aspect=w/h;
+function size(){const w=innerWidth,h=innerHeight,p=[...document.querySelectorAll('.panel')].find(x=>!x.hidden),wide=w>=800;if(R&&(w!==G.w||h!==G.h||ratio!==G.r)){R.setPixelRatio(ratio);R.setSize(w,h,false);G.r=ratio}cam.aspect=w/h;
  let D,x=w/2,y;if(inOpening()){D=Math.max(w*1.15,h*1.06);y=h*.62+D/2}
  else if(wide){D=Math.min((w-480)*.92,h*.8);x=document.documentElement.dir==='rtl'?w-(w-480)/2:(w-480)/2;y=h/2+34}
  else{const top=($('sun').getBoundingClientRect().bottom||56)+10,room=Math.max(h-(p?p.offsetHeight:0)+34,h*.42)-top;D=Math.min(w*.98,room/.62);y=top+Math.max(D,room-34)/2}
- G.d=Math.sqrt(1+(h/Math.tan(16*rad)/D)**2);G.x=w/2-x;G.y=h/2-y;G.w=w;G.h=h;G.D=D}
-let zoom=1;const pt=new Map;let pinch=0;const cv=$('globe');
+ G.d=Math.sqrt(1+(h/Math.tan(16*rad)/D)**2);G.x=w/2-x;G.y=h/2-y;G.w=w;G.h=h;G.D=D;G.t=performance.now();
+ // sous le panneau (opaque), rien n'est dessiné : deux fois moins de travail pour le téléphone
+ G.v=!inOpening()&&w<600&&p?Math.min(h,p.offsetTop+140):h}
+let zoom=1,zt=1,lm=0,waveT=-1e5;const wave=c=>{if(!still){U.wp.value.copy(ll(c[2],c[3]));waveT=performance.now()}};const pt=new Map;let pinch=0;const cv=$('globe');
 let dn=0,mv=0;cv.addEventListener('pointerup',()=>{if(pt.size<=1&&mv<8&&performance.now()-dn<350&&!$('read').hidden)$('fold').click()},true);
-cv.onpointerdown=e=>{dn=performance.now();mv=0;cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);tx=tyy=null;idle=performance.now()+2500;pinch=0};
-cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;mv+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);if(pt.size===1){const k=.0045/zoom;ry+=(e.clientX-o[0])*k;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-o[1])*k))}pt.set(e.pointerId,[e.clientX,e.clientY]);
- if(pt.size===2){const [a,b]=[...pt.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=Math.max(.8,Math.min(3,zoom*l/pinch));pinch=l}idle=performance.now()+2500};
-cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0};
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.8,Math.min(3,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
+cv.onpointerdown=e=>{dn=performance.now();mv=0;cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);tx=tyy=null;vx=vy=0;idle=performance.now()+1200;pinch=0};
+cv.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;mv+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);if(pt.size===1){const k=2/(G.D*zoom),X=(e.clientX-o[0])*k,Y=(e.clientY-o[1])*k,a=X*Math.cos(ROLL)-Y*Math.sin(ROLL),b=X*Math.sin(ROLL)+Y*Math.cos(ROLL),n=performance.now(),d=Math.max(n-lm,8);lm=n;ry+=a;rx=Math.max(-1.4,Math.min(1.4,rx+b));const m=q=>Math.max(-.012,Math.min(.012,q));vy=m(vy*.5+a/d*.5);vx=m(vx*.5+b/d*.5)}pt.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pt.size===2){const [a,b]=[...pt.values()],l=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=zt=Math.max(.8,Math.min(3,zoom*l/pinch));pinch=l}idle=performance.now()+1200};
+// le doigt lancé donne son élan à la planète, puis elle retrouve sa rotation
+cv.onpointerup=cv.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0;if(performance.now()-lm>90||still)vx=vy=0};
+cv.addEventListener('wheel',e=>{e.preventDefault();zt=Math.max(.8,Math.min(3,zt*Math.exp(-e.deltaY*.0015)))},{passive:false});
 const clamp=p=>Math.min(1,Math.max(0,p)),ease=p=>p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
 // vrai soleil (position réelle) ; à l'ouverture il se lève derrière la Terre, puis reprend sa place
 const sunR=sunPos(),sunV=new V,qi=new THREE.Quaternion;let sunK=1,born=0,left=0;
@@ -593,20 +618,27 @@ const flare=(()=>{const c=document.createElement('canvas');c.width=c.height=512;
  const g=x.createRadialGradient(0,0,0,0,0,200);g.addColorStop(0,'rgba(255,248,228,1)');g.addColorStop(.08,'rgba(255,226,170,.75)');g.addColorStop(.3,'rgba(255,160,80,.2)');g.addColorStop(1,'rgba(120,90,255,0)');x.fillStyle=g;x.fillRect(-256,-256,512,512);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),...add,depthTest:false,opacity:0}));scene.add(s);return s})();
 let lt=performance.now(),slow=0;
-function draw(now){const raw=now-lt,dt=Math.min(raw,60),ent=inOpening();lt=now;if(raw<250&&ratio>1.1){slow=raw>30?slow+1:Math.max(0,slow-1);if(slow>90){slow=0;ratio=Math.max(1,ratio*.8);R.setPixelRatio(ratio)}}
+function draw(now,busy){const raw=now-lt,dt=Math.min(raw,60),ent=inOpening();lt=now;if(busy&&raw<250&&ratio>1.1){slow=raw>30?slow+1:Math.max(0,slow-1);if(slow>90){slow=0;ratio=Math.max(1,ratio*.8);size()}}
+ const cut=now-G.t>1500&&now-left>2600&&G.v<G.h;R.setScissorTest(cut);if(cut)R.setScissor(0,G.h-G.v,G.w,G.v);
  const z=dist===1?1:1-Math.exp(-dt*(now-left<2200?.0027:.007));dist+=(G.d-dist)*z;gx+=(G.x-gx)*z;gy+=(G.y-gy)*z;
  const up=ent&&!still?Math.pow(1-clamp((now-born)/3400),3):0;cam.setViewOffset(G.w,G.h,gx,gy-up*G.h*.62,G.w,G.h);
- if(tx!==null){const k=1-Math.exp(-dt*(now-left<2200?.0035:.0075));rx+=(tx-rx)*k;ry+=(tyy-ry)*k}
- if(now>idle){tx=tyy=null;if(!S.calm)ry+=dt*.00006}
- earth.rotation.set(rx,ry,0);cam.position.set(0,0,1+(dist-1)/zoom);earth.updateMatrixWorld();U.eye.value.copy(cam.position).applyMatrix4(earth.matrixWorld.clone().invert());
+ // une seule vitesse pour tout : vol vers une ville, élan du doigt, rotation lente d'ouest en est
+ if(now>idle)tx=tyy=null;const w=now-left<2200?.0045:.0085,free=now>idle&&!S.calm?.00007/zoom:0;
+ if(tx!==null){vx+=(w*w*(tx-rx)-2*w*vx)*dt;vy+=(w*w*(tyy-ry)-2*w*vy)*dt}else if(!pt.size){const f=Math.exp(-dt*.0019);vx*=f;vy=free+(vy-free)*f}
+ if(!pt.size){rx=Math.max(-1.45,Math.min(1.45,rx+vx*dt));ry+=vy*dt}zoom+=(zt-zoom)*(1-Math.exp(-dt*.012));
+ earth.rotation.set(rx,ry,ROLL);cam.position.set(0,0,1+(dist-1)/zoom);earth.updateMatrixWorld();U.eye.value.copy(cam.position).applyMatrix4(earth.matrixWorld.clone().invert());
  sunK+=((ent?1:0)-sunK)*(1-Math.exp(-dt*.002));if(sunK<.004)sunK=0;
  if(sunK){const lim=Math.asin(1/cam.position.z),rise=still?1:ease(clamp((now-born-1300)/3000)),el=lim-.075+.1*rise,az=.27;sunV.set(Math.sin(el)*Math.sin(az),Math.sin(el)*Math.cos(az),-Math.cos(el));flare.position.copy(sunV).multiplyScalar(30).add(cam.position);flare.scale.setScalar(8+rise*4);flare.material.opacity=sunK*.88*clamp((el-lim+.022)/.04);
   U.sun.value.copy(sunR).lerp(sunV.applyQuaternion(qi.copy(earth.quaternion).invert()),sunK).normalize()}else{U.sun.value.copy(sunR);flare.material.opacity=0}
+ // la Lune, en haut à droite de la planète
+ {const a=moon.material.uniforms.a;a.value+=((ent||!moon.material.uniforms.m.value?0:1)-a.value)*(1-Math.exp(-dt*.0016));if(moon.visible=a.value>.01){const f=Math.tan(16*rad),r=1/(Math.sqrt(cam.position.z**2-1)*f)*G.h/2,x=r*.86/(G.h/2)*f,y=r*.9/(G.h/2)*f;moon.position.set(x*24,y*24,cam.position.z-24);moon.scale.setScalar(r*.07/(G.h/2)*f*24)}}
  star.material.opacity=1-.45*sunK;star.position.copy(U.sun.value).multiplyScalar(40);halo.position.copy(star.position);
- if(!still)U.t.value=now/1000;flash*=Math.exp(-dt*.0011);U.fl.value=flash;
- for(let i=fx.length;i--;){const f=fx[i],q=(now-f.s)/f.life;if(q>=1){earth.remove(f.o);if(!f.o.isSprite)f.o.geometry.dispose();f.o.material.dispose();fx.splice(i,1)}else f.fn(Math.max(q,0))}
+ if(!still)U.t.value=now/1000;flash*=Math.exp(-dt*.0011);U.fl.value=flash;U.wq.value=Math.min(1,(now-waveT)/2800);
+ for(let i=fx.length;i--;){const f=fx[i],q=(now-f.s)/f.life;if(q>=1){earth.remove(f.o);lit.delete(f.o);if(!f.o.isSprite)f.o.geometry.dispose();f.o.material.dispose();fx.splice(i,1)}else f.fn(Math.max(q,0))}
+ for(const s of lit)s.material.opacity=s.o*clamp((s.position.dot(U.eye.value)-1.01)*3.5);
  R.render(scene,cam)}
-function loop(n){draw(n);requestAnimationFrame(loop)}
+// 60 images par seconde quand ça bouge, 30 au repos : la batterie tient plus longtemps
+let lf=0;function loop(n){requestAnimationFrame(loop);const busy=inOpening()||pt.size>0||tx!==null||fx.length>0||flash>.03||n-left<2600||n-waveT<2800||Math.abs(vy)>2e-4||Math.abs(zt-zoom)>.01;if(n-lf<(busy?10:30))return;lf=n;draw(n,busy)}
 /* ---------- Ouverture : la Terre se lève, « آمين » s'écrit en lumière ---------- */
 let enterText=()=>{};
 function opening(){const el=$('enter'),c=document.createElement('canvas'),x=c.getContext('2d'),k=Math.min(devicePixelRatio,2),pens=[...el.querySelectorAll('.pen')],dots=[...el.querySelectorAll('.dot')],svg=$('cal'),t0=performance.now(),END=S.seen?4600:5600;let over=false,p=[],lastT=t0,burst=false;
@@ -654,12 +686,22 @@ async function start(){let o={};try{o=JSON.parse(localStorage.getItem('amine2'))
  if(S.cc)HOME=HERE?.[1]===S.cc?HERE:place(S.cc);
  // langue du pays ; un choix fait à la main (ou une langue déjà utilisée) est gardé, sauf si la langue du pays vient d'être ajoutée
  if(!S.lang||!LANGS.includes(S.lang)||!S.lm&&(!S.seen||!S.v&&!/^(fr|en|ar|es|tr|id|ur|de)$/.test(own()||'fr')))S.lang=guess();S.v=VER;
- prefs();$('name').value=S.name;rx=HOME[2]*rad-.74;ry=-Math.PI/2-HOME[3]*rad-.16;opening();size();gx=G.x;gy=G.y;dist=G.d;
- addEventListener('resize',size);const vv=self.visualViewport;if(vv){const kb=()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px')};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}document.fonts?.ready.then(size);setInterval(()=>sunR.copy(sunPos()),30000);
+ prefs();$('name').value=S.name;rx=HOME[2]*rad-.74;ry=-Math.PI/2-HOME[3]*rad-.16;vy=S.calm?0:.00007;opening();size();gx=G.x;gy=G.y;dist=G.d;
+ addEventListener('resize',size);const vv=self.visualViewport;if(vv){const kb=()=>{document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');size()};vv.addEventListener('resize',kb);vv.addEventListener('scroll',kb)}document.fonts?.ready.then(size);const phase=()=>{sunR.copy(sunPos());const a=moonAge();moon.material.uniforms.l.value.set(Math.sin(a),.12,-Math.cos(a)).normalize()};phase();setInterval(phase,30000);
  // téléphone sans 3D : une image de la Terre à la place
  if(!R)document.body.classList.add('flat');
- if(R){const tl=new THREE.TextureLoader,an=Math.min(R.capabilities.getMaxAnisotropy(),8),tex=(k,f)=>new Promise((ok,no)=>tl.load(f+'.webp',t=>{t.anisotropy=an;t.wrapS=THREE.RepeatWrapping;const o=U[k].value;U[k].value=t;o?.dispose();ok()},undefined,no)),fine=!navigator.connection?.saveData&&innerWidth*ratio>700;
-  Promise.all(['day','night','maps'].map(k=>tex(k,k))).then(()=>{R.compile(scene,cam);born=lt=performance.now();if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur,G,CITY,guess};requestAnimationFrame(loop);if(fine){tex('night','night4').catch(()=>{});setTimeout(()=>tex('day','day4').catch(()=>{}),6500)}},()=>{})}
+ if(R){const an=Math.min(R.capabilities.getMaxAnisotropy(),8),K=['day','night','relief','clouds'],net=navigator.connection||{},
+   // qualité selon la connexion et le téléphone : 1 = légère, 2 = moyenne, 4 = haute définition
+   hd=net.saveData||/2g/.test(net.effectiveType)?0:net.effectiveType==='3g'||(navigator.deviceMemory||4)<3||innerWidth*ratio<=700?2:4;
+  // images décodées à côté (sans saccade), une seule couleur quand c'est possible (4 fois moins de mémoire)
+  const tex=async(k,f)=>{const r=await fetch('t/'+f+'.webp');if(!r.ok)throw f;const b=await r.blob(),i=self.createImageBitmap?await createImageBitmap(b):await new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=no;m.src=URL.createObjectURL(b)}),t=new THREE.Texture(i);
+   t.flipY=false;t.anisotropy=an;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.MirroredRepeatWrapping;if(k!=='day'&&R.capabilities.isWebGL2)t.format=THREE.RedFormat;t.needsUpdate=true;R.initTexture(t);i.close?.();const s=k==='moon'?moon.material.uniforms.m:U[k],o=s.value;s.value=t;o?.dispose()};
+  // la planète légère d'abord ; on attend un court instant la version fine, sinon elle arrive en cours de route
+  const load=async()=>{await Promise.all(K.map(k=>tex(k,k+1)));if(!hd)return;const a=Promise.all(['night','clouds'].map(k=>tex(k,k+hd)));a.then(()=>tex('relief','relief'+hd)).then(()=>tex('day','day'+hd)).catch(()=>{});await Promise.race([a.catch(()=>{}),new Promise(r=>setTimeout(r,1200))])};
+  // le téléphone a repris la mémoire 3D : on recharge les images
+  cv.addEventListener('webglcontextlost',()=>K.forEach(k=>U[k].value=null));cv.addEventListener('webglcontextrestored',()=>load().catch(()=>{}));
+  tex('moon','moon').catch(()=>{});
+  load().then(()=>{R.compile(scene,cam);born=lt=performance.now();if(location.hostname==='localhost')self.demo={draw,S:()=>S,cur:()=>cur,G,CITY,guess,fly,rot:()=>[rx,ry,vx,vy,zoom],xy:c=>{const v=ll(c[2],c[3]).applyMatrix4(earth.matrixWorld).project(cam);return[(v.x+1)/2*G.w,(1-v.y)/2*G.h]}};requestAnimationFrame(loop)},()=>{})}
  await setLang(S.lang);save();enterText();if(!S.seen)hello(0);else enter().catch(()=>{}).finally(arrive);
  const quiet=f=>()=>f().catch(()=>{});quiet(pulse)();setInterval(quiet(pulse),2000);setInterval(quiet(check),15000);addEventListener('online',quiet(flush))}
 start();
